@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta content="884b0714b39a" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="ac9cff54991c" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -276,7 +276,7 @@ video{width:100%}
 @media(max-width:352px){#follow:not([hidden]){top:calc(var(--top) + 102px)}#mini{width:72px}}
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[0, 2, 3, 4, 5];window.PARTS=[["mesh/0-05511035b5.bin", 483194], ["mesh/1-1addac6c4c.bin", 483194], ["mesh/2-29edd672b3.bin", 483194], ["mesh/3-1df726c200.bin", 483194], ["mesh/4-ba28ab7171.bin", 483193]];window.BIN_LENGTH=2415969;window.RES={"district.bin": "district.bin?v=4bbab9d4", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9"};</script>
+<script>window.MOVIES=[0, 1, 2, 3, 4, 5, 7];window.PARTS=[["mesh/0-05511035b5.bin", 483194], ["mesh/1-1addac6c4c.bin", 483194], ["mesh/2-29edd672b3.bin", 483194], ["mesh/3-1df726c200.bin", 483194], ["mesh/4-ba28ab7171.bin", 483193]];window.BIN_LENGTH=2415969;window.RES={"district.bin": "district.bin?v=4bbab9d4", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "1": "c060d684", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9", "7": "2daa1ef1"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -332,12 +332,15 @@ video{width:100%}
 <div class="inside"><small>CHENCUN　 /　 SETTINGS</small><h2>漫游设置</h2>
 <div class="option"><b>光线</b><div id="lights" class="select"></div></div>
 <div class="option"><b>画质</b><div id="qualities" class="select"></div></div>
+<div class="option"><b>配景</b><div id="crowds" class="select"></div></div>
+<div class="option"><b>取景</b><div id="projection" class="select"></div></div>
 <div class="option"><b>声音</b><button id="soundAlt" class="switch">关闭</button></div>
 <div class="option"><b>移动</b><button id="bobbing" class="switch">开启步行起伏</button></div>
 <div class="option"><b>视高</b><div class="slide"><input id="eyeH" type="range" min="1.2" max="2.0" value="1.66" step=".01" aria-label="站立视高"><span>1.66 米</span></div></div>
 <h3>操作</h3>
 <p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。点地图左上角的「全程漫步」可连续走访十站。手动移动会停止引路。</p>
 <p>手机左手用摇杆，右手拖动看四周，双指缩放。切到飞行可用上下箭头升降。</p>
+<p>拍建筑时，配景选「留空」可隐藏人物和汽车，开启「垂直校正」可让建筑竖线保持平行。大角度俯仰会逐渐恢复自然透视。</p>
 <p class="keys">W A S D 移动 · Shift 跑步 · 方向键环视 · 滚轮缩放<br>M 地图 · F 步行 / 飞行 · E / Q 升降 · T 光线<br>P 拍照 · H 隐藏界面 · Esc 退出当前操作</p>
 <p id="offlineHint" hidden></p>
 <h3>关于重建</h3>
@@ -358,22 +361,31 @@ const skies=[
  {name:'斜阳',sun:[-.94,-.34,.375],warm:.84,night:0,ambient:[.51,.53,.67],direct:[2.05,1.12,.49],sky:[1.08,.83,.66]},
  {name:'蓝调',sun:[-.93,.18,.189],warm:.41,night:.95,ambient:[.165,.234,.38],direct:[.43,.237,.172],sky:[.37,.50,.76]}
 ];
+function viewTilt(pitch,verticals){
+ if(!verticals)return [pitch,0];
+ let f=sat((Math.abs(pitch)-.365)/.78);
+ let angle=pitch*f*f*(3.-2.*f);
+ return [angle,Math.tan(pitch-angle)]
+}
 const HEADER='#version 300 es\nprecision highp float;precision highp int;\n';
 const viewportGL=`
 uniform vec3 eye,F,R,U,sun,shx,shy,ctr,farctr,amb,dir,skyTone;
 uniform vec4 lens,lighting;
 uniform vec2 worldSz,res;
-uniform float secs,doMirror;
+uniform float secs,doMirror,liftLens;
+uniform vec3 dynamicCtr;
+uniform float dynCover;
+uniform highp sampler2DShadow silhouettes;
 uniform sampler2D sky,noiseTex;
 uniform highp sampler2DShadow nearShad,farShad;
-vec3 ray(vec2 q){return normalize(F+R*(q.x*2.-1.)*lens.x+U*(q.y*2.-1.)*lens.y);}
+vec3 ray(vec2 q){return normalize(F+R*(q.x*2.-1.)*lens.x+U*((q.y*2.-1.)*lens.y+liftLens));}
 vec3 lightcoord(vec3 p,vec3 orig, float cover){
  vec3 v=p-orig;
  return vec3(dot(v,shx)/cover+.5,dot(v,shy)/cover+.5,.5-dot(v,sun)/1550.);
 }
 vec4 project(vec3 p){
  vec3 v=p-eye;float w=dot(v,F);
- return vec4(dot(v,R)/lens.x,dot(v,U)/lens.y,lens.z*w-lens.w,w);
+ return vec4(dot(v,R)/lens.x,(dot(v,U)-liftLens*w)/lens.y,lens.z*w-lens.w,w);
 }
 vec3 atmosphere(vec3 d){
  vec2 uv=vec2(.5+atan(d.x,d.y)*.15915494,.5-asin(clamp(d.z,-.99999,.99999))*.3183099);
@@ -389,13 +401,21 @@ vec3 atmosphere(vec3 d){
 float shadeAt(vec3 p,vec3 norm){
  float ang=abs(dot(norm,sun));vec3 a=lightcoord(p+norm*(.048*(1.-ang)) + sun*.037,ctr,worldSz.x);
  float g=2.*max(abs(a.x-.5),abs(a.y-.5));
+ vec3 point=lightcoord(p+norm*.019+sun*.036,dynamicCtr,dynCover);
+ float movingShadow=1.;
+ float w=2.*max(abs(point.x-.5),abs(point.y-.5));
+ if(w<.99){
+  vec2 pixel=vec2(.66)/vec2(textureSize(silhouettes,0));
+  float dyn=(texture(silhouettes,point+vec3(-pixel.x,-pixel.y,0.))+texture(silhouettes,point+vec3(pixel.x,pixel.y,0.)))*.5;
+  movingShadow=1.-(1.-smoothstep(.74,.99,w))*(1.-dyn)*.86;
+ }
  if(g<.98){
    vec2 o=vec2(1.02)/vec2(textureSize(nearShad,0));
-   return (texture(nearShad,a+vec3(-o.x,o.y*.36,0.))+texture(nearShad,a+vec3(o.y*.36,o.x,0.))+texture(nearShad,a+vec3(o.x,-o.y*.36,0.))+texture(nearShad,a+vec3(-o.y*.36,-o.x,0.)))*.25;
+   return movingShadow*(texture(nearShad,a+vec3(-o.x,o.y*.36,0.))+texture(nearShad,a+vec3(o.y*.36,o.x,0.))+texture(nearShad,a+vec3(o.x,-o.y*.36,0.))+texture(nearShad,a+vec3(-o.y*.36,-o.x,0.)))*.25;
  }
  vec3 b=lightcoord(p+norm*(.19*(1.-ang))+sun*.18,farctr,worldSz.y);
  if(any(greaterThan(abs(b.xy-.5),vec2(.495))))return .78;
- return texture(farShad,b);
+ return movingShadow*texture(farShad,b);
 }
 vec3 air(vec3 c,float dist,vec3 d){
  float f=1.-exp(-dist*(.00133+dist*.0000017+lighting.y*.00043));
@@ -412,6 +432,8 @@ layout(location=3)in vec2 attrs;
 uniform vec3 base,size;
 uniform sampler2D palette;
 uniform int kind;
+layout(location=4)in vec3 softNormal;
+out vec3 interpolated;
 out vec3 P;out vec2 atlasUV;flat out vec4 tint;flat out int mat;
 vec3 posed(){
  vec3 p=(base+size*(local.xyz/65535.))*scl.yzw;
@@ -430,6 +452,8 @@ vec3 posed(){
  return p+pose.xyz;
 }
 void getWorld(){
+ interpolated=vec3(0.);
+ if(kind==4){interpolated=vec3(mat2(pose.w,scl.x,-scl.x,pose.w)*softNormal.xy,softNormal.z);}
  if(kind==9){
   float num=attrs.y;
   float scale=num>=6.?3.9:(num>4.5?.8:1.03);
@@ -454,7 +478,7 @@ const screenVert=`
 out vec2 uv;
 void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,1.,1.);}`;
 const fragWorld=`
-in vec3 P; in vec2 atlasUV; flat in vec4 tint; flat in int mat;
+in vec3 P; in vec3 interpolated;in vec2 atlasUV; flat in vec4 tint; flat in int mat;
 uniform int kind;uniform sampler2D leaf,turf;uniform float hasTurf;
 out vec4 result;
 float joints(vec2 p,vec2 scale,float w){
@@ -469,6 +493,10 @@ void main(){
  vec3 view=P-eye;float range=length(view);vec3 d=view/range;
  vec3 dx=dFdx(P),dy=dFdy(P);
  vec3 N=normalize(cross(dx,dy));if(dot(N,d)>0.)N=-N;
+ if(kind==4&&dot(interpolated,interpolated)>.02){
+  vec3 n=normalize(interpolated);if(dot(n,N)<0.)n=-n;
+  N=normalize(mix(N,n,.855));
+ }
  if(kind==9){
   vec4 tree=texture(leaf,atlasUV,-.45);
   if(tree.a<.37)discard;
@@ -520,6 +548,10 @@ void main(){
  }else if(type==11)rough=.26;
  else al*=.962+.057*sno+.028*grain;
  if(type==3)N=normalize(N+vec3(0.,0.,.62));
+ if(kind==4){
+   al=mix(al,vec3(dot(al,vec3(.26,.67,.07))),.119);
+   al*=1.+.083*grain+.016*fine;
+  }
  float ndl=dot(sun,N);
  float sh=shadeAt(P,N);
  float lit=max(ndl,0.)*sh;
@@ -713,8 +745,28 @@ function createRenderer(canvas,data,skyImg,treeImg){
  function buffer(type,data,method=G.STATIC_DRAW){let b=G.createBuffer();G.bindBuffer(type,b);G.bufferData(type,data,method);return b}
  const tmp=new Float32Array(10*6900);
  let ib=buffer(AB,tmp.byteLength,G.DYNAMIC_DRAW);
- function mesh({vert,idx,lo,sz}){
+ // Smooth curved body surfaces. Authored building and furniture edges stay sharp.
+ const smoothGroups=new Set(data.g.filter(g=>g[0]===4).flatMap(g=>g[3].map(l=>l[0])));
+ function normals(vert,idx,sz){
+   const array=new Float32Array(vert.length/4*3);
+   for(let i=0;i<idx.length;i+=3){
+    let a=4*idx[i],b=4*idx[i+1],c=4*idx[i+2];
+    const v=k=>[(vert[k]-vert[a])*sz[0],(vert[k+1]-vert[a+1])*sz[1],(vert[k+2]-vert[a+2])*sz[2]];
+    let x=cross(v(b),v(c)),n=Math.hypot(...x);
+    if(n<1e-7)continue;
+    for(let j=0;j<3;j++)for(let k=0;k<3;k++)array[idx[i+j]*3+k]+=x[k]/n
+   }
+   for(let i=0;i<array.length;i+=3){
+     let n=Math.hypot(array[i],array[i+1],array[i+2])||1;
+     for(let j=0;j<3;j++)array[i+j]/=n
+   }
+   return array
+ }
+ function mesh({vert,idx,lo,sz},index){
   let vao=G.createVertexArray();G.bindVertexArray(vao);buffer(AB,vert);G.vertexAttribPointer(0,4,G.UNSIGNED_SHORT,false,8,0);G.enableVertexAttribArray(0);
+  if(smoothGroups.has(index)){
+   buffer(AB,normals(vert,idx,sz));G.vertexAttribPointer(4,3,G.FLOAT,false,12,0);G.enableVertexAttribArray(4)
+  }
   G.bindBuffer(AB,ib);
   for(let i=1;i<=3;i++){
    G.vertexAttribPointer(i,i===3?2:4,G.FLOAT,false,40,(i-1)*16);
@@ -726,6 +778,7 @@ function createRenderer(canvas,data,skyImg,treeImg){
  const meshes=data.geo.map(mesh);
  const billboard=mesh({vert:new Uint16Array([0,0,0,0,65535,0,0,0,65535,65535,0,0,0,65535,0,0]),idx:new Uint16Array([0,1,2,0,2,3]),lo:[0,0,0],sz:[1,1,1]});
  G.bindVertexArray(null);
+ let dynamicMap,dynamicCtr=[0,0,0],dynCover=55,lastDynamic=-5,liftLens=0,crowds=0;
  let scene,mirror,nearMap,farMap,W,H;let mode=-1,lastSun=-1,origin=[-1230,0,0],farctr=[81,50,28],cover=122,farcover=765,frame=0;
  const tables=[texture(0,0,skyImg,false,true),texture(0,0,treeImg,false,true),texture(512,512,makeNoise(),true,true),texture(data.m.length,1,new Uint8Array(data.m.flat()))];
  let grassBound=false;bindTex(9,tables[2]);bindTex(0,tables[0]);
@@ -752,6 +805,10 @@ function createRenderer(canvas,data,skyImg,treeImg){
   vec('eye',eye);vec('F',F);vec('R',R);vec('U',U);vec('sun',sun);vec('shx',shx);vec('shy',shy);vec('ctr',origin);vec('farctr',farctr);
   vec('amb',light.ambient);vec('dir',light.direct);vec('skyTone',light.sky);vec('lens',lens);vec('worldSz',[cover,farcover]);vec('res',[W,H]);
   vec('lighting',[light.warm,light.night,q,0]);
+  vec('dynamicCtr',dynamicCtr);
+  if(current.dynCover)G.uniform1f(current.dynCover,dynCover);
+  if(current.liftLens)G.uniform1f(current.liftLens,liftLens);
+  if(current.silhouettes)G.uniform1i(current.silhouettes,10);
   if(current.turf)G.uniform1i(current.turf,9);if(current.hasTurf)G.uniform1f(current.hasTurf,grassBound?1:0);
   if(current.night)G.uniform1f(current.night,light.night);
   if(current.doMirror)G.uniform1f(current.doMirror,mirrorFlag?1:0);
@@ -768,7 +825,9 @@ function createRenderer(canvas,data,skyImg,treeImg){
   let scale=[.32,.48,.62][q];
   mirror=pass(Math.max(128,Math.round(W*scale)),Math.max(128,Math.round(H*scale)),false);
   if(mode!==q){
-   mode=q;drop(nearMap);drop(farMap);
+   mode=q;drop(nearMap);drop(farMap);drop(dynamicMap);
+   let sd=Math.min(nr,[512,1024,1536][q]);
+   dynamicMap=pass(sd,sd,true);dynCover=[38,61,73][q];lastDynamic=-5;
    let sn=Math.min(nr,[1024,2048,3072][q]),sf=Math.min(nr,[1536,2560,4096][q]);
    nearMap=pass(sn,sn,true);farMap=pass(sf,sf,true);lastSun=-1;
    cover=[84,109,125][q];
@@ -869,14 +928,16 @@ function createRenderer(canvas,data,skyImg,treeImg){
  }
  function draw(what,alpha=false){
   const cast=what>1,ref=what===1,wide=what===3;
-  let lc=wide?farctr:origin,rng=(wide?farcover:cover)*.5;
-  let fx=Math.sqrt(1+lens[0]*lens[0]),fy=Math.sqrt(1+lens[1]*lens[1]);
+  let dynamic=what===4,lc=dynamic?dynamicCtr:wide?farctr:origin,rng=(dynamic?dynCover:wide?farcover:cover)*.5;
+  let fx=Math.sqrt(1+lens[0]*lens[0]),fy=Math.hypot(1,lens[1]+Math.abs(liftLens));
   let lodScale=cast?(wide?.68:.83):(ref?[.34,.46,.62][q]:[.62,.91,1.21][q]);
   treeBatch.length=0;if(!alpha&&!what){shoes.length=wheels.length=0;}
   for(let g of objects){
    let {kind,items,atlas,lods}=g;
    if((kind===8)!==alpha)continue;
-   if(cast&&(kind===7||kind===6||kind===5||kind===4))continue;
+   if(crowds>0&&(kind===4||kind===6||crowds===2&&kind===5))continue;
+   if(dynamic&&kind!==4&&kind!==5&&kind!==6)continue;
+   if(!dynamic&&cast&&(kind===7||kind===6||kind===5||kind===4))continue;
    if(ref&&kind===7&&q===0)continue;
    for(let l of lods)l.list.length=0;
    for(let item of items){
@@ -887,7 +948,7 @@ function createRenderer(canvas,data,skyImg,treeImg){
       if(Math.abs(a*shx[0]+b*shx[1]+c*shx[2])>rng+r||Math.abs(a*shy[0]+b*shy[1]+c*shy[2])>rng+r)continue
     }else{
       let m=X*F[0]+Y*F[1]+Z*F[2];
-      if(m<-r||Math.abs(X*R[0]+Y*R[1])>lens[0]*m+r*fx||Math.abs(X*U[0]+Y*U[1]+Z*U[2])>lens[1]*m+r*fy)continue;
+      if(m<-r||Math.abs(X*R[0]+Y*R[1])>lens[0]*m+r*fx||Math.abs(X*U[0]+Y*U[1]+Z*U[2]-m*liftLens)>lens[1]*m+r*fy)continue;
     }
     let d=Math.sqrt(X*X+Y*Y+Z*Z);
     if((kind===4&&d<(item.road?.62:1.04))||(kind===5&&d<2.18&&item.car))continue;
@@ -908,7 +969,7 @@ function createRenderer(canvas,data,skyImg,treeImg){
   if(treeBatch.length)submit(billboard,9,treeBatch)
  }
  function mapShadow(p,ctr,span,idx){
-  bindTex(4,null);bindTex(5,null);
+  bindTex(4,null);bindTex(5,null);bindTex(10,null);
   target(p);bind(shadow);G.uniform3fv(current.origin,ctr);G.uniform1f(current.coverage,span);
   G.enable(G.POLYGON_OFFSET_FILL);G.polygonOffset(1.45,2.8);
   draw(idx);G.disable(G.POLYGON_OFFSET_FILL);
@@ -916,7 +977,10 @@ function createRenderer(canvas,data,skyImg,treeImg){
  function rect(){G.bindVertexArray(null);G.drawArrays(G.TRIANGLES,0,3)}
  function render(p,t){
   st=t;frame++;
-  let yaw=p.yaw,pitch=p.pitch,sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+  const prevShift=liftLens,oldCrowds=crowds,view=viewTilt(p.pitch,p.verticals);
+  liftLens=view[1];crowds=p.crowds||0;
+  if(oldCrowds!==crowds||prevShift!==liftLens)lastMirror=null;
+  let yaw=p.yaw,pitch=view[0],sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
   eye=[p.x,p.y,p.z];R=[cy,-sy,0];F=[sy*cp,cy*cp,sp];U=cross(R,F);
   let ht=Math.tan(rad*p.fov/2),near=.105,far=1300;
   lens=[ht*W/H,ht,(far+near)/(far-near),2*far*near/(far-near)];
@@ -928,7 +992,10 @@ function createRenderer(canvas,data,skyImg,treeImg){
   if(refresh||Math.hypot(p.x-origin[0],p.y-origin[1],p.z-origin[2])>cover*.265){
    origin=eye.slice();mapShadow(nearMap,origin,cover,2);lastSun=p.light;
   }
-  G.bindFramebuffer(FB,null);bindTex(4,nearMap.depth);bindTex(5,farMap.depth);
+  if(refresh||oldCrowds!==crowds||st<lastDynamic||st-lastDynamic>=[.082,.039,.02][q]||Math.hypot(p.x-dynamicCtr[0],p.y-dynamicCtr[1],p.z-dynamicCtr[2])>dynCover*.18){
+    lastDynamic=st;dynamicCtr=eye.slice();mapShadow(dynamicMap,dynamicCtr,dynCover,4)
+  }
+  G.bindFramebuffer(FB,null);bindTex(10,dynamicMap.depth);bindTex(4,nearMap.depth);bindTex(5,farMap.depth);
   calls=0;tris=0;triMirror=0;
   const flip=()=>{eye[2]*=-1;U[2]*=-1;F[2]*=-1};
   let want=!lastMirror||lastMirror[5]!=p.light||Math.abs(lastMirror[0]-yaw)+Math.abs(lastMirror[1]-pitch)>.00068||Math.abs(lastMirror[2]-p.x)+Math.abs(lastMirror[3]-p.y)+Math.abs(lastMirror[4]-p.z)>.026||p.fov!==lastMirror[6]||st-lastMirror[7]>.59;
@@ -1401,7 +1468,7 @@ let data,ren,grid,atlas,ready=false,isLanding=true,flying=false,flashTimer,toast
 const cam={x:-57,y:-168.5,z:4.24,yaw:60*rad,pitch:4*rad,fov:55,light:2},audio=soundscape(),canvas=$('scene'),keys=new Set(),touch=matchMedia('(pointer:coarse)').matches,held=new Map();
 const MOVIES=window.MOVIES||[];
 const storeKey='cc-shore.walk.3';
-let cfg={bob:true,height:1.66,light:1,q:touch?0:1},stickX=0,stickY=0,lift=0,stamina=0,yawVel=0,pitVel=0,altitude=0,stepCycle=0,smoothH=0,scaleFactor=1,metrics={},warnTime=0,skipRender=false,saveDue=0;
+let cfg={bob:true,crowds:0,verticals:false,height:1.66,light:1,q:touch?0:1},stickX=0,stickY=0,lift=0,stamina=0,yawVel=0,pitVel=0,altitude=0,stepCycle=0,smoothH=0,scaleFactor=1,metrics={},warnTime=0,skipRender=false,saveDue=0;
 function read(){
  try{
   let z=JSON.parse(localStorage.getItem(storeKey));if(!z)return;
@@ -1583,8 +1650,8 @@ function approach(dt){
 function tapped(clientX,clientY){
  if(isLanding||flying){if(flying)toast('按飞行按钮切回步行，即可点地前往。');return}
  const u=clientX/innerWidth*2-1,v=1-clientY/innerHeight*2;
- let {x,y,z,pitch,yaw,fov}=cam,a=Math.tan(fov*rad*.5),f=Math.cos(pitch)-a*v*Math.sin(pitch),r=a*u*innerWidth/innerHeight;
- let dx=Math.sin(yaw)*f+Math.cos(yaw)*r,dy=Math.cos(yaw)*f-Math.sin(yaw)*r,dz=Math.sin(pitch)+Math.cos(pitch)*a*v;
+ let {x,y,z,yaw,fov}=cam,[pitch,shift]=viewTilt(cam.pitch,cam.verticals),a=Math.tan(fov*rad*.5),f=Math.cos(pitch)-(a*v+shift)*Math.sin(pitch),r=a*u*innerWidth/innerHeight;
+ let dx=Math.sin(yaw)*f+Math.cos(yaw)*r,dy=Math.cos(yaw)*f-Math.sin(yaw)*r,dz=Math.sin(pitch)+Math.cos(pitch)*(a*v+shift);
  let target=null,alt=player.z;
  for(let t=.22;t<82;t+=.108){
   let xx=x+t*dx,yy=y+t*dy,h=grid.at(xx,yy,alt);
@@ -1646,11 +1713,14 @@ function advance(dt){
  }
  audio.update(cam,travel,grid.original(player.x,player.y,player.z));
 }
+let lastOrientation=innerWidth<innerHeight;
 function resized(){
  if(!ren)return;
  let q=cfg.q,d=Math.min(devicePixelRatio||1,[1,1.4,2][q],Math.sqrt([7.3e5,15e5,32e5][q]/(innerWidth*innerHeight)))*scaleFactor;
  ren.resize(innerWidth*d,innerHeight*d,q);
- if(!isLanding){cam.fov=fov();updateHUD()}
+ let portrait=innerWidth<innerHeight;
+ if(!isLanding){if(lastOrientation!==portrait)cam.fov=fov();updateHUD()}
+ lastOrientation=portrait
 }
 let prev=0,drawAt=0,hudAt=0,errFrames=0,rates=[];
 function frame(t){
@@ -1755,11 +1825,15 @@ function setting(group,titles,select){
 function settings(){
  const set=(id,active)=>Array.from($(id).children).forEach((e,j)=>{e.classList.toggle('active',j===active);e.setAttribute('aria-pressed',String(j===active))});
  set('lights',cfg.light);set('qualities',cfg.q);
+ set('crowds',cfg.crowds);set('projection',Number(cfg.verticals));
+ cam.crowds=cfg.crowds;cam.verticals=cfg.verticals;
  $('eyeH').value=cfg.height;$('eyeH').nextElementSibling.textContent=cfg.height.toFixed(2)+' 米';
  $('bobbing').textContent=cfg.bob?'随步伐起伏':'保持平稳';$('bobbing').classList.toggle('active',cfg.bob);
  $('soundAlt').textContent=audio.value?'环境音已开':'环境音已关';$('soundAlt').classList.toggle('active',audio.value);
  $('home').hidden=isLanding;$('clear').hidden=found.size===0;$('clear').textContent='清除足迹'
 }
+setting('crowds',['人车','仅车','留空'],k=>{cfg.crowds=k;settings();save()});
+setting('projection',['自然透视','垂直校正'],k=>{cfg.verticals=!!k;settings();save()});
 setting('lights',skies.map(a=>a.name),setLight);
 setting('qualities',['流畅','均衡','精细'],q=>{cfg.q=q;scaleFactor=1;if(ready)resized();settings();save()});
 $('eyeH').oninput=e=>{cfg.height=Number(e.target.value);$('eyeH').nextElementSibling.textContent=cfg.height.toFixed(2)+' 米'};
