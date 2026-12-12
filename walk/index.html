@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta content="6603802b9c0c" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="884b0714b39a" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -259,9 +259,24 @@ video{width:100%}
  #follow,#badge{top:var(--top);left:50%;right:auto;transform:translateX(-50%)}
  #rise{bottom:calc(var(--bot) + 55px)}
 }
+
+#trail{position:absolute;top:16px;left:16px;background:#fdfbf4f5;color:#22493e;font-size:13px;padding:10px 15px 10px 11px;border-radius:24px;gap:6px;box-shadow:0 2px 7px #0e39322b;z-index:3}
+#trail svg{width:17px;height:17px}
+#trail[aria-pressed=true]{background:#21453e;color:#fff}
+#dest small{white-space:nowrap}
+#follow b,#follow small{white-space:nowrap}
+@media(max-width:390px){
+ #dest{gap:6px}
+ #dest small{font-size:11px}
+ #dest b{font-size:15px}
+ #follow{padding:7px 7px 7px 10px}
+ #follow b,#follow small{font-size:11px}
+ #follow #speed{padding:6px 8px}
+}
+@media(max-width:352px){#follow:not([hidden]){top:calc(var(--top) + 102px)}#mini{width:72px}}
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[2, 4, 5];window.PARTS=[["mesh/0-8947a2107d.bin", 482331], ["mesh/1-956d454d61.bin", 482331], ["mesh/2-5818804d8a.bin", 482331], ["mesh/3-aea83517e9.bin", 482331], ["mesh/4-275bea3b87.bin", 482331]];window.BIN_LENGTH=2411655;window.RES={"district.bin": "district.bin?v=701fdbf3", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"2": "ed0e8fc7", "4": "cc5310e0", "5": "17df7dd9"};</script>
+<script>window.MOVIES=[0, 2, 3, 4, 5];window.PARTS=[["mesh/0-05511035b5.bin", 483194], ["mesh/1-1addac6c4c.bin", 483194], ["mesh/2-29edd672b3.bin", 483194], ["mesh/3-1df726c200.bin", 483194], ["mesh/4-ba28ab7171.bin", 483193]];window.BIN_LENGTH=2415969;window.RES={"district.bin": "district.bin?v=4bbab9d4", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -309,8 +324,8 @@ video{width:100%}
 <div class="sectionHead"><div><small>CHENCUN　 /　 01 – 10</small><h2>探索地图</h2></div><span id="score"></span></div>
 <div id="places"></div>
 </section>
-<section id="plan"><canvas id="mosaic"></canvas><div id="mapPins"></div><div id="mapscale"></div><div id="zoomBtns"><button id="zoomIn" data-i="plus" title="放大"></button><button id="zoomOut" data-i="minus" title="缩小"></button><button id="center" data-i="locate" title="回到当前位置"></button></div></section>
-<div id="details"><div id="dest"><b></b><small></small></div><p id="memo"></p><div id="routes"><button id="pathBtn" class="ghost"><i data-i="walk"></i>沿路步行</button><button id="goBtn" class="primary"><i data-i="pin"></i><span>前往此处</span></button></div></div></div>
+<section id="plan"><canvas id="mosaic"></canvas><div id="mapPins"></div><div id="mapscale"></div><button id="trail" aria-pressed="false"><i data-i="walk"></i>全程漫步</button><div id="zoomBtns"><button id="zoomIn" data-i="plus" title="放大"></button><button id="zoomOut" data-i="minus" title="缩小"></button><button id="center" data-i="locate" title="回到当前位置"></button></div></section>
+<div id="details"><div id="dest"><b></b><small></small></div><p id="memo"></p><div id="routes"><button id="backSelect" hidden class="ghost">返回选点</button><button id="startTour" hidden class="primary"><i data-i="play"></i>开始漫步</button><button id="pathBtn" class="ghost"><i data-i="walk"></i>沿路步行</button><button id="goBtn" class="primary"><i data-i="pin"></i><span>前往此处</span></button></div></div></div>
 <button class="close" data-close data-i="x" title="关闭地图"></button>
 </dialog>
 <dialog id="manual">
@@ -321,7 +336,7 @@ video{width:100%}
 <div class="option"><b>移动</b><button id="bobbing" class="switch">开启步行起伏</button></div>
 <div class="option"><b>视高</b><div class="slide"><input id="eyeH" type="range" min="1.2" max="2.0" value="1.66" step=".01" aria-label="站立视高"><span>1.66 米</span></div></div>
 <h3>操作</h3>
-<p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。手动移动会停止引路。</p>
+<p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。点地图左上角的「全程漫步」可连续走访十站。手动移动会停止引路。</p>
 <p>手机左手用摇杆，右手拖动看四周，双指缩放。切到飞行可用上下箭头升降。</p>
 <p class="keys">W A S D 移动 · Shift 跑步 · 方向键环视 · 滚轮缩放<br>M 地图 · F 步行 / 飞行 · E / Q 升降 · T 光线<br>P 拍照 · H 隐藏界面 · Esc 退出当前操作</p>
 <p id="offlineHint" hidden></p>
@@ -973,7 +988,7 @@ function worldGrid(data){
    if(vy<=vx+1e-7){iy+=sy;ty+=ddy}
    let x=ix/4+X0,y=iy/4+Y0;
    z=can(x,y,z);if(!z)return false;
-   if(hard&&original(x,y,z)===4)return false;
+   if(hard&&[1,4,5].includes(original(x,y,z)))return false;
   }
   return Math.abs(z-b.z)<.34
  }
@@ -1062,7 +1077,7 @@ function worldGrid(data){
        if(Math.abs(h[a+v]-za)>12||Math.abs(h[a+u]-za)>12||Math.abs(h[b-v]-mz)>12||Math.abs(h[b-u]-mz)>12||Math.abs(h[b-v]-z)>12||Math.abs(h[b-u]-z)>12)continue;
       }
      }
-     let weight=l===8?72:(l<4?1:1.414214)*(k[b]===1?1.81:k[b]===4?2.24:1);
+     let weight=l===8?72:(l<4?1:1.414214)*(k[b]===1?3.1:k[b]===5?9:k[b]===4?2.75:1);
      let tentative=cost[i]+weight+.047*Math.abs(z-za);
      if(visit[j]===run&&cost[j]<=tentative)continue;
      visit[j]=run;cost[j]=tentative;from[j]=i;
@@ -1080,7 +1095,7 @@ function worldGrid(data){
     for(;j>a+1;j--){
       const u=path[j],m=path[(j+a)>>1];
       if(Math.abs((u.x-t.x)*(m.y-t.y)-(u.y-t.y)*(m.x-t.x))>2.4)continue;
-      if(line(t,u))break;
+      if(line(t,u,(original(t.x,t.y,t.z)===2||original(t.x,t.y,t.z)===3)&&(original(u.x,u.y,u.z)===2||original(u.x,u.y,u.z)===3)))break;
     }
     if(!line(t,path[j])){clean=[];break}
     if(Math.hypot(t.x-path[j].x,t.y-path[j].y)>.008)clean.push(path[j]);
@@ -1121,6 +1136,7 @@ function drawPlan(data){
 }
 function makeAtlas(data,grid){
  let base=drawPlan(data),mini=$('radar'),panel=$('mosaic'),dialog=$('atlas'),zoom=1,scale=1,cx=40,cy=0,w=0,h=0,chosen=0,custom=null,path=null,pins=[];
+ let preview=false,legs=null;
  let src=()=>isLanding?null:player,drag=new Map(),travel=0,clampY=0;
  function normalize(x,y){return [(x-cx)*scale+w/2,(cy-y)*scale+h/2]}
  function canvasSize(c){
@@ -1169,7 +1185,8 @@ function makeAtlas(data,grid){
   for(let [x,y,s,r]of names){
    let [a,b]=normalize(x,y);g.save();g.translate(a,b);g.rotate(r);g.font='500 '+clamp(11*scale,10,15)+'px system-ui';g.textAlign='center';g.strokeStyle='#f5f5e7b5';g.lineWidth=3;g.strokeText(s,0,0);g.fillStyle='#436651';g.fillText(s,0,0);g.restore()
   }
-  if(path)line(g,path.map(p=>normalize(p.x,p.y)));
+  if(preview)line(g,legs.flatMap(leg=>leg.map(p=>normalize(p.x,p.y))),3.2);
+  else if(path)line(g,path.map(p=>normalize(p.x,p.y)));
   let locations=[];
   const here=src()?normalize(player.x,player.y):null;
   if(here)locations.push(here);
@@ -1184,7 +1201,7 @@ function makeAtlas(data,grid){
     g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=1.45;g.strokeStyle='#254239';g.stroke()
    }
    locations.push([a,b]);btn.style.left=a+'px';btn.style.top=b+'px';
-   btn.classList.toggle('visited',found.has(j));btn.classList.toggle('active',j===chosen)
+   btn.classList.toggle('visited',found.has(j));btn.classList.toggle('active',!preview&&j===chosen)
   }
   if(src()){
    let [a,b]=normalize(player.x,player.y);arrow(g,a,b,cam.yaw);
@@ -1193,6 +1210,8 @@ function makeAtlas(data,grid){
   $('mapscale').style.width=metres*scale+'px';$('mapscale').textContent=metres+' m'
  }
  function select(id,reveal=true,scroll=true){
+  preview=false;$('trail').setAttribute('aria-pressed','false');$('goBtn').hidden=false;
+  $('backSelect').hidden=$('startTour').hidden=true;
   chosen=id;let item=POI[chosen]||custom;
   if(!item)return;let start=src();
   path=null;
@@ -1220,6 +1239,32 @@ function makeAtlas(data,grid){
   }
   detail()
  }
+ function trailLegs(){
+  if(!legs){
+   const computed=POI.slice(1).map((t,i)=>{
+    let p=POI[i],start=grid.safe(p.x,p.y,p.z||10);
+    return grid.route(start,t)
+   });
+   if(computed.some(v=>!v))return null;
+   legs=computed
+  }
+  return legs
+ }
+ function displayTour(){
+  if(preview){select(chosen);return}
+  if(!trailLegs()){$('memo').textContent='路线暂未接通，请选择单个地标。';return}
+  preview=true;zoom=.955;cx=14;cy=0;
+  const km=legs.reduce((a,b)=>a+lengthOf(b),0)/1000;
+  $('trail').setAttribute('aria-pressed','true');
+  $('backSelect').hidden=$('startTour').hidden=false;
+  $('goBtn').hidden=$('pathBtn').hidden=true;
+  $('dest').children[0].textContent='南区西门至新岸街区';$('dest').children[1].textContent='10 站 · '+km.toFixed(2)+' 公里';
+  $('memo').textContent='从南区西门出发，沿河过桥，环湖走访十站。每站停留 6 秒，途中可切换步速。手动移动即恢复自由探索。';
+  Array.from($('places').children).forEach(btn=>btn.classList.remove('active'));detail()
+ }
+ $('trail').onclick=displayTour;
+ $('backSelect').onclick=()=>select(chosen);
+ $('startTour').onclick=()=>{dialog.close();startStroll(legs)};
  POI.forEach(p=>{
   let btn=document.createElement('button');
   btn.innerHTML='<em>'+pad(p.id+1)+'</em><span><b>'+p.name+'</b><small>'+p.detail+'</small></span><i>'+icon('check')+'</i>';
@@ -1262,7 +1307,7 @@ function makeAtlas(data,grid){
  $('pathBtn').onclick=()=>{if(path){dialog.close();followPath(path,POI[chosen]||custom)}};
  dialog.addEventListener('close',()=>drag.clear());
  window.addEventListener('resize',detail);
- return {open,small,detail,select}
+ return {open,small,detail,select,trailLegs}
 }
 </script><script>
 'use strict';
@@ -1412,7 +1457,7 @@ function updateHUD(){
  if(d<(p.id===8?5.4:7.7)&&!found.has(p.id)&&!flying){
   found.add(p.id);save();audio.chime();
   if(found.size===10)badge('十处足迹已集齐 · 环湖完成');
-  else if(!follow)badge(p.name+'　·　已到访 '+found.size+'/10')
+  else if(!follow&&!stroll)badge(p.name+'　·　已到访 '+found.size+'/10')
  }
  $('count').textContent=found.size+' / 10';
  filmID=!flying&&d<14?p.cut:-1;
@@ -1445,7 +1490,7 @@ function showIntro(){
  isLanding=true;document.body.classList.add('landing');cam.light=2;gameClock=0;startLabel()
 }
 function startLabel(){$('begin').querySelector('span').textContent=saved?'继续探索':'开始探索'}
-let settleAt=null;
+let settleAt=null,stroll=null;
 function angle(a,b){return Math.atan2(Math.sin(b-a),Math.cos(b-a))}
 function fov(){return innerWidth<innerHeight?80:62}
 function arrive(p,instant=false){
@@ -1469,12 +1514,33 @@ function showGuide(){
  el.innerHTML=touch||innerWidth<=740?'左手摇杆移动　·　右手拖动环视　·　点地行走':'<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>Shift</kbd> 跑步</span><span>拖动环视 · 点击地面前往</span>';
  clearTimeout(tipTimer);el.style.opacity=1;tipTimer=setTimeout(()=>el.style.opacity=0,6200)
 }
-function followPath(points,target){
+function startStroll(legs){
+ if(!legs)return;
+ arrive(POI[0],true);$('guideTip').style.opacity=0;
+ stroll={legs,step:0,until:0};restHere()
+}
+function restHere(){
+ if(stroll.step===stroll.legs.length){
+  stroll=null;badge('十站漫步完成 · 新岸街区');save();return
+ }
+ stroll.until=gameClock+6;
+ $('badge').hidden=true;$('follow').hidden=false;$('speed').textContent='出发';
+ $('target').textContent=pad(stroll.step+1)+'　'+POI[stroll.step].name;
+ $('remain').textContent='6 秒后继续';updateHUD()
+}
+function continueStroll(){
+ if(!stroll||follow)return;
+ const leg=stroll.legs[stroll.step++];
+ followPath(leg,POI[stroll.step],true)
+}
+function followPath(points,target,whole=false){
+ if(!whole)stroll=null;
  clearKeys();settleAt=null;follow={points,target,i:1,length:lengthOf(points),left:lengthOf(points),rate:0};
- $('follow').hidden=false;$('target').textContent=target.name;$('speed').textContent=['步行','快走','跑步'][autoRate];$('badge').hidden=true;$('guideTip').style.opacity=0;freeLook=0;
+ $('follow').hidden=false;$('target').textContent=(whole?pad(target.id+1)+'　':'')+target.name;$('speed').textContent=['步行','快走','跑步'][autoRate];$('badge').hidden=true;$('guideTip').style.opacity=0;freeLook=0;
  updateHUD()
 }
-function cancelRoute(){
+function cancelRoute(keep=false){
+ if(keep!==true)stroll=null;
  settleAt=null;follow=null;$('follow').hidden=true;$('routeflag').hidden=true;
 }
 function approach(dt){
@@ -1501,11 +1567,11 @@ function approach(dt){
  }
  $('remain').textContent='余下 '+Math.max(1,Math.round(track.left))+' 米';
  if(track.i>=points.length||track.left<.02){
-  cancelRoute();
+  cancelRoute(true);
   if(target.id<10&&freeLook<gameClock){
    settleAt={yaw:cam.yaw,pitch:cam.pitch,delta:angle(cam.yaw,target.yaw),rise:target.pitch-cam.pitch,t:0}
   }
-  toast('已抵达 · '+target.name)
+  if(stroll)restHere();else toast('已抵达 · '+target.name)
  }else{
   let f=$('routeflag');f.hidden=false;
   let th=angle(cam.yaw,a);
@@ -1541,7 +1607,11 @@ function advance(dt){
  cam.yaw+=dt*yaw*1.65;cam.pitch=clamp(cam.pitch+dt*pit*1.22,-1.49,1.48);
  let forward=pressed('KeyW','KeyS')-stickY,side=pressed('KeyD','KeyA')+stickX,up=pressed('KeyE','KeyQ')+lift;
  let power=Math.hypot(forward,side);
- if(power>.09&&follow)cancelRoute();
+ if(power>.09&&(follow||stroll))cancelRoute();
+ if(stroll&&!follow){
+  if(gameClock>=stroll.until)continueStroll();
+  else $('remain').textContent=Math.ceil(stroll.until-gameClock)+' 秒后继续'
+ }
  if(settleAt){
   if(power>.09||flying||freeLook>gameClock)settleAt=null;
   else{
@@ -1656,7 +1726,7 @@ for(let [id,v] of [['higher',1],['lower',-1]]){
  $(id).onlostpointercapture=$(id).onpointerup=$(id).onpointercancel=()=>lift=0
 }
 $('sprint').onclick=()=>{sprint=!sprint;$('sprint').classList.toggle('active',sprint);toast(sprint?'跑步':'步行',950)};
-$('speed').onclick=()=>{autoRate=(autoRate+1)%3;$('speed').textContent=['步行','快走','跑步'][autoRate]};
+$('speed').onclick=()=>{if(stroll&&!follow){continueStroll();return}autoRate=(autoRate+1)%3;$('speed').textContent=['步行','快走','跑步'][autoRate]};
 $('cancelPath').onclick=cancelRoute;
 function setLight(n){
  cfg.light=cam.light=(n+4)%4;$('time').innerHTML=icon(cam.light===3?'moon':'sun');settings();save();
@@ -1784,7 +1854,7 @@ window.addEventListener('keydown',e=>{
  if(e.code==='KeyT')setLight(cfg.light+1);
  if(e.code==='KeyP')snapshot();
  if(e.code==='KeyH')clean(!document.body.classList.contains('clean'));
- if(e.code==='Space'&&follow)cancelRoute()
+ if(e.code==='Space'&&(follow||stroll))cancelRoute()
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('resize',resized);window.addEventListener('blur',()=>{clearKeys();save()});
@@ -1821,7 +1891,7 @@ async function district(){
   const a=Uint8Array.from(atob(window.PACKED.bin),c=>c.charCodeAt(0));
   return new Blob([a]).stream()
  }
- const parts=window.PARTS||[['district.bin',window.BIN_LENGTH||2411655]];
+ const parts=window.PARTS||[['district.bin',window.BIN_LENGTH||2415969]];
  const loaded=parts.map(()=>0),total=parts.reduce((a,p)=>a+p[1],0);
  let last=0;
  function tick(){
@@ -1871,6 +1941,7 @@ async function boot(){
  setTimeout(()=>{
   document.body.classList.add('rendered');$('actions').hidden=false;$('status').hidden=true;
   if(location.hash==='#walk')arrive(saved||POI[0],true);
+  if(location.hash==='#tour')startStroll(atlas.trailLegs());
   setTimeout(enableOffline,1650)
  },50)
 }
