@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d292b"><link rel="preload" href="v/lite0.jpg" as="image" fetchpriority="high"><meta name="description" content="在顺德陈村漫游，从万科缤纷四季南区经过缤纷二路桥，抵达 NCC 公园的湖心花岛、花船驿站和夕阳虹桥。九处 360° 全景可交互浏览。"><meta property="og:title" content="水岸之间 · 顺德陈村 360° 漫游"><meta property="og:type" content="website"><meta property="og:image" content="v/t5.jpg"><title>水岸之间 · 顺德陈村  /  360° 漫游</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#102529;color:#fffbee;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+:root{--pad:clamp(22px,4vw,78px);--cream:#ffefb7;--line:rgba(255,255,255,.32);--ink:#143a39}
+canvas,#curtain,#shade,#pins{position:fixed;inset:0;height:100%;width:100%}
+canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}#curtain{pointer-events:none;background:#102529;transition:opacity .22s;opacity:0;visibility:hidden}#curtain.loading{opacity:.52;visibility:visible}
+#shade{pointer-events:none;background:linear-gradient(#041c27a1 0%,#061c2219 16%,transparent 25%,transparent 58%,#061c2280 82%,#061c22e0)}header,footer,nav,.row,.controls,button,.brand,.hbox{display:flex;align-items:center}header,footer{position:fixed;left:var(--pad);right:var(--pad);justify-content:space-between;pointer-events:none}
+header{top:max(26px,env(safe-area-inset-top));gap:14px}footer{bottom:max(var(--pad),env(safe-area-inset-bottom));align-items:flex-end;gap:24px}
+.brand{gap:15px}.brand strong{font:600 25px/1.2 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:4px}.brand small{display:block;color:#fffc;margin-top:7px;font-size:10px;letter-spacing:2.5px}
+button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;justify-content:center;gap:8px;transition:background .16s,color .16s;pointer-events:auto;flex-shrink:0}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#mark{width:51px;height:49px;stroke-width:1.5;color:var(--cream)}
+.controls,nav{gap:8px}.ctrl,.pill,.group{height:44px;border:1px solid var(--line);border-radius:32px;background:#0a22294a;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ctrl{width:44px}.pill{padding:0 18px;font-size:13px;letter-spacing:1px}.ctrl:hover,.pill:hover,.group button:hover,#auto.active{background:#fff8de;color:var(--ink)}
+.group{display:flex;align-items:center;overflow:hidden}.group button{width:44px;height:44px}.group i{height:19px;width:1px;background:var(--line)}
+#number{font:500 12px/1.6 'Helvetica Neue',Arial,sans-serif;letter-spacing:3px;color:var(--cream);display:flex;align-items:center;gap:14px}
+#number:before{content:'';width:39px;height:1px;background:currentColor}
+h1{font:500 clamp(34px,4vw,63px)/1.3 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.08em;margin:10px 0;text-shadow:0 1px 16px #0003}
+#desc{max-width:38em;color:#fffe;font-size:14px;line-height:1.75;letter-spacing:.05em}
+#hud{flex:1}.track{display:flex;flex-direction:column;align-items:flex-end;gap:22px}
+#dots{display:flex;align-items:center;gap:4px}#dots button{height:24px;width:28px;position:relative}
+#dots button:before{content:'';height:3px;width:100%;background:#fffa;border-radius:2px}
+#dots button.current:before{height:5px;background:#ffe291}#dots button:hover:before{background:white;height:6px}
+#dots button:hover:after{content:attr(data-name);white-space:nowrap;position:absolute;bottom:27px;background:#091e22da;border-radius:6px;padding:6px 10px;font-size:12px}
+#tip{position:fixed;top:14%;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:26px;background:#0e252cb8;white-space:nowrap;letter-spacing:1.5px;font-size:12px;pointer-events:none;transition:opacity .6s}
+#pins{pointer-events:none}.pin{position:absolute;display:flex;flex-direction:column;gap:7px;transform:translate(-50%,-100%);opacity:0;visibility:hidden;text-shadow:0 2px 8px #0006}
+.pin span{border-radius:18px;padding:6px 11px;background:#092628bc;color:#fff;font-size:12px;white-space:nowrap;letter-spacing:.1em}
+.pin b{display:flex;align-items:center;justify-content:center;border:2px solid white;background:#103b3788;border-radius:100%;width:26px;height:26px;box-shadow:0 0 0 5px #ffffff4d;transition:transform .22s}
+.pin b svg{width:15px;height:15px}.pin:hover b{transform:scale(1.16);background:var(--ink)}
+#shade,header,footer,#pins{transition:opacity .4s}
+.hide #progress,.hide #shade,.hide header,.hide footer,.hide #pins,.hide #tip{opacity:0!important;visibility:hidden}.hide canvas{cursor:crosshair}
+dialog{width:min(910px,92vw);max-height:88vh;background:#f6f4ed;color:#123935;border:0;padding:clamp(22px,3.6vw,45px);border-radius:22px;overflow:auto;box-shadow:0 24px 84px #00181c55}
+dialog::backdrop{background:#031c22aa;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+dialog .row{justify-content:space-between;margin-bottom:25px}dialog h2{font:600 29px "Songti SC",serif;margin:0;letter-spacing:2px}
+dialog .ctrl{background:#12393510;border:1px solid #12393530;width:38px;height:38px}dialog .ctrl:hover{background:#153f3c;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.view{border-radius:12px;display:block;position:relative;text-align:left;overflow:hidden;color:white;background:#0e362e}
+.view img{display:block;width:100%;aspect-ratio:1.84;object-fit:cover;transition:transform .4s}.view:hover img{transform:scale(1.065)}
+.view span{position:absolute;inset:0;padding:12px;display:flex;align-items:flex-end;gap:9px;background:linear-gradient(transparent 21%,#052427c9);font-size:15px;letter-spacing:1px}
+.view b{font:500 12px/1.6 Arial,sans-serif;color:var(--cream)}.view.current{outline:2px solid #27796a;outline-offset:3px}
+#guide{width:min(660px,92vw);user-select:text;font-size:14px;line-height:1.9}dialog p{color:#385651;margin:.5em 0 1em}dialog h3{font-size:16px;margin:1.35em 0 .4em}dialog a{color:#156c60;text-decoration-thickness:1px;text-underline-offset:3px;display:inline-block;margin-right:1em}
+.sub{letter-spacing:2px;color:#37645e;font-size:11px;margin-bottom:8px}
+#progress{position:fixed;left:0;bottom:0;width:0;height:3px;background:#ffe2a1;pointer-events:none}
+@media(max-width:820px){header{top:21px}.track{gap:8px;align-items:flex-start;width:100%}footer{flex-direction:column;align-items:flex-start;gap:9px;bottom:max(24px,env(safe-area-inset-bottom))}#dots{width:100%}#dots button{flex:1}#dots button:hover:after{display:none}#desc{font-size:13px}h1{margin:6px 0}nav{width:100%}nav .pill{margin-right:auto}.brand small{letter-spacing:1.1px;font-size:9px}.brand strong{font-size:21px}.brand{gap:9px}#mark{width:34px}.controls .pill{width:40px;padding:0}.controls .pill span{display:none}.controls{gap:5px}.ctrl,.pill,.group{height:40px}.ctrl,.group button{width:40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.view span{font-size:13px;padding:9px;gap:5px}#tip{top:16%}.pin span{font-size:11px}#shade{background:linear-gradient(#041c27aa,transparent 22%,transparent 53%,#051c22bb 83%,#051c22e6)}}
+@media(max-width:470px){.brand small{font-size:8px}#mark{display:none}.brand strong{letter-spacing:2px}.controls{gap:5px}.controls .ctrl,.controls .pill{width:35px;height:35px}nav{gap:6px}.pill{padding:0 12px}#desc{max-width:96%}.group button{width:35px}.grid{gap:10px}#tip{letter-spacing:.4px}#gallery{padding:20px 15px}.view b{font-size:10px}}
+@media(max-height:560px){#tip,#desc,#dots,.brand small{display:none}footer{bottom:15px;flex-direction:row;align-items:flex-end}header{top:14px}h1{font-size:29px;margin:0}#hud{flex:none}.track,nav{width:auto}}
+#mode{border:1px solid #b1bbb1;padding:7px 14px;border-radius:22px;font-size:13px;color:#1c4844}
+#mode:hover{background:#e5eade}#diagram{width:min(100%,57vh);margin:auto}#diagram p{margin:9px 0 0;text-align:center;font-size:12px}#diagram .poi{cursor:pointer}
+#diagram .poi:hover circle,#diagram .poi:focus circle,#diagram .poi.active circle{fill:#c05b2d}
+#diagram .poi:hover rect,#diagram .poi.active rect{fill:#ffdf9e}.grid[hidden]{display:none}
+#gallery:has(#grid[hidden]){width:min(92vw,calc(57vh + 90px));min-width:min(85vw,420px)}
+#desc,#guide{font-size:16px}.pill,.pin span,.view span{font-size:14px}#status{position:fixed;left:50%;bottom:29%;transform:translateX(-50%);padding:10px 17px;border-radius:20px;background:#072a31d9;color:white;font-size:14px;z-index:5}#status[hidden]{display:none}#name{font-size:clamp(32px,4vw,61px)}
+@media(max-width:530px){#name{font-size:30px}#desc{font-size:14px;line-height:1.6}.view span{font-size:13px}.pin span{font-size:12px}}
+</style></head>
+<body>
+<canvas id="scene" aria-label="可拖动的陈村三维全景"></canvas><div id="curtain"></div><div id="shade"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 52 52" id="mark"><path d="M3 34Q14 28 26 34T49 34M4 40Q15 34 26 40T48 40M6 27Q13 24 20 26M31 26Q38 29 46 26M12 20a14 14 0 0 1 28 0M17 13v8l8 7 10-7v-8l-9 8-9-8z"/></svg><div><strong>水岸之间</strong><small>佛山 · 顺德　/　CHENCUN</small></div></div>
+<div class="controls"><button class="pill" id="auto" title="自动导览" aria-label="自动导览"></button><button class="ctrl" id="info" aria-label="场景笔记与操作" title="场景笔记与操作"></button><button class="ctrl" id="clean" aria-label="隐藏界面，轻点恢复" title="隐藏界面，轻点恢复"></button><button class="ctrl" id="full" aria-label="切换全屏" title="切换全屏"></button></div>
+</header>
+<div id="pins"></div><button aria-live="polite" id="status">正在加载水岸全景…</button><noscript>请在浏览器中开启 JavaScript 后浏览全景。</noscript>
+<footer><div id="hud" aria-live="polite"><div id="number"></div><h1 id="name">陈村</h1><div id="desc"></div></div>
+<div class="track"><div id="dots"></div><nav>
+<button id="all" class="pill" aria-label="选择机位"></button><div class="group"><button id="minus" aria-label="缩小" title="缩小"></button><i></i><button id="plus" aria-label="放大" title="放大"></button></div>
+<button class="ctrl" id="prev" aria-label="上一站" title="上一站"></button><button class="ctrl" id="next" aria-label="下一站" title="下一站"></button></nav></div></footer>
+<div id="progress"></div><div id="tip">拖动环视　·　滚轮缩放　·　点选标记换景</div>
+<dialog id="gallery"><div class="row"><div><div class="sub">CHENCUN　 /　 360°</div><h2>九处取景</h2></div><div class="row" style="gap:11px;margin:0"><button id="mode">位置图</button><button class="ctrl close" aria-label="关闭"></button></div></div><div class="grid" id="grid"></div><div id="diagram" hidden><svg viewBox="0 0 520 534" style="width:100%;height:auto;stroke:none;display:block;background:#e7e9da;border-radius:14px" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="陈村街区机位分布示意">
+<defs><pattern id="trees" patternUnits="userSpaceOnUse" width="31" height="25"><circle cx="8" cy="7" r="4" fill="#c9d9bb"/><circle cx="23" cy="19" r="3" fill="#cfdcb9"/></pattern><pattern id="town" width="47" height="33" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><path fill="#d3cebc" d="M0 0h12v22H0zM17 0h25v9H17zM17 13h18v12H17z"/></pattern></defs>
+<path fill="#d3dfc0" d="M70 0H207L265 275H337L410 457L272 499L41 477L4 301L122 276Z"/>
+<path fill="url(#trees)" d="M0 0H131L152 250L20 406H0ZM189 0H223L259 254L215 258ZM223 309H322L388 476L270 483ZM0 455H142V490H0Z"/>
+<path fill="url(#town)" d="M347 294H520V534H411ZM0 462L117 481L199 517L198 534H0ZM245 501L520 459V534H245Z"/>
+<path fill="#73b2af" d="M111 0C114 80 123 144 148 183S184 226 190 281Q195 342 168 380Q155 400 149 409L0 396V418L154 431C174 454 206 475 206 534H229C215 459 281 472 256 428C228 383 212 386 210 275C214 201 201 170 188 110L171 0Z"/>
+<g stroke="#fefcf4" stroke-width="4"><path d="M125 0Q135 116 157 203L172 230L183 284C187 322 119 384 114 413C108 455 190 492 239 483S296 429 252 379L218 298Q231 242 219 189L181 0M136 130L201 117M168 395L147 417H184M90 320L154 373M248 362L368 422" /></g>
+<ellipse cx="187" cy="424" rx="17" ry="15" fill="#cfdb9a"/><ellipse cx="205" cy="456" rx="41" ry="4" fill="#c6d795"/>
+<path d="M0 275H268L520 259M203 0L265 274M68 0L135 277M332 272L466 493" stroke="#fffef7" stroke-width="14"/>
+<path d="M0 275H268L520 259M203 0L265 274M68 0L135 277M332 272L466 493" stroke="#c6c6b7" stroke-width="6"/>
+<path d="M166 275H235" stroke="#8c8b75" stroke-width="14"/><path d="M166 275H235" stroke="#fff6d5" stroke-dasharray="4 5" stroke-width="1.5"/>
+<path d="M235 378Q228 406 248 419L257 415Q244 396 247 373Z" fill="#a36240"/><path d="M114 400V439" stroke="#ab694e" stroke-width="6"/>
+<g fill="#bebbaa"><rect transform="translate(317 211) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(364 211) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(416 211) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(314 163) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(303 117) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(302 65) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(365 110) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(414 154) rotate(40)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(474 157) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(420 106) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(454 59) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(400 25) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(358 50) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(254 25) rotate(45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(305 19) rotate(-45)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(380 351) rotate(-3)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(419 351) rotate(-3)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(458 351) rotate(-3)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(488 351) rotate(-3)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(296 385) rotate(0)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(315 385) rotate(0)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(338 385) rotate(0)" width="27" height="14" x="-13" y="-7" rx="1"/><rect transform="translate(284 335) rotate(0)" width="27" height="14" x="-13" y="-7" rx="1"/></g><g font-size="14" fill="#385f56" letter-spacing="1.4"><text x="18" y="35">陈村公园</text><text x="22" y="256">缤纷二路</text><text x="367" y="119">缤纷四季南区</text><text x="34" y="354">NCC 新岸</text><text x="409" y="507">南涌村</text></g><path d="M218 83L240 173L255 254L207 289L184 283Q173 355 144 378L114 419L145 434L212 445L311 409" stroke="#886446" stroke-width="2.25" stroke-dasharray="4 6" opacity=".7"/><g class="poi" role="button" tabindex="0" data-st="0" aria-label="水岸全景"><line x1="87" y1="499" x2="113" y2="499" stroke="#295650" stroke-width="1.2"/><rect x="111" y="484" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="152.0" y="504.7" fill="#20443f" font-size="16" text-anchor="middle">水岸全景</text><circle cx="87" cy="499" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="87" y="503.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">1</text></g><g class="poi" role="button" tabindex="0" data-st="1" aria-label="南区西门"><line x1="218" y1="83" x2="243" y2="83" stroke="#295650" stroke-width="1.2"/><rect x="241" y="68" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="282.0" y="88.7" fill="#20443f" font-size="16" text-anchor="middle">南区西门</text><circle cx="218" cy="83" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="218" y="87.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">2</text></g><g class="poi" role="button" tabindex="0" data-st="2" aria-label="花乡中路"><line x1="240" y1="173" x2="267" y2="158" stroke="#295650" stroke-width="1.2"/><rect x="265" y="143" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="306.0" y="163.7" fill="#20443f" font-size="16" text-anchor="middle">花乡中路</text><circle cx="240" cy="173" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="240" y="177.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">3</text></g><g class="poi" role="button" tabindex="0" data-st="3" aria-label="缤纷二路桥"><line x1="208" y1="289" x2="245" y2="305" stroke="#295650" stroke-width="1.2"/><rect x="243" y="290" rx="14" width="98" height="30" fill="#ffffffeb"/><text x="292.0" y="310.7" fill="#20443f" font-size="16" text-anchor="middle">缤纷二路桥</text><circle cx="208" cy="289" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="208" y="293.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">4</text></g><g class="poi" role="button" tabindex="0" data-st="4" aria-label="桥下剧场"><line x1="184" y1="283" x2="114" y2="304" stroke="#295650" stroke-width="1.2"/><rect x="32" y="289" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="73.0" y="309.7" fill="#20443f" font-size="16" text-anchor="middle">桥下剧场</text><circle cx="184" cy="283" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="184" y="287.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">5</text></g><g class="poi" role="button" tabindex="0" data-st="5" aria-label="湖心花岛"><line x1="145" y1="434" x2="146.0" y2="470" stroke="#295650" stroke-width="1.2"/><rect x="105" y="455" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="146.0" y="475.7" fill="#20443f" font-size="16" text-anchor="middle">湖心花岛</text><circle cx="145" cy="434" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="145" y="438.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">6</text></g><g class="poi" role="button" tabindex="0" data-st="6" aria-label="花船驿站"><line x1="212" y1="445" x2="236" y2="469" stroke="#295650" stroke-width="1.2"/><rect x="234" y="454" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="275.0" y="474.7" fill="#20443f" font-size="16" text-anchor="middle">花船驿站</text><circle cx="212" cy="445" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="212" y="449.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">7</text></g><g class="poi" role="button" tabindex="0" data-st="7" aria-label="夕阳虹桥"><line x1="114" y1="419" x2="90" y2="403" stroke="#295650" stroke-width="1.2"/><rect x="8" y="388" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="49.0" y="408.7" fill="#20443f" font-size="16" text-anchor="middle">夕阳虹桥</text><circle cx="114" cy="419" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="114" y="423.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">8</text></g><g class="poi" role="button" tabindex="0" data-st="8" aria-label="新岸街区"><line x1="311" y1="409" x2="333" y2="398" stroke="#295650" stroke-width="1.2"/><rect x="331" y="383" rx="14" width="82" height="30" fill="#ffffffeb"/><text x="372.0" y="403.7" fill="#20443f" font-size="16" text-anchor="middle">新岸街区</text><circle cx="311" cy="409" r="12" fill="#17504d" stroke="#fff" stroke-width="2"/><text x="311" y="413.6" fill="white" font-size="13" font-weight="600" text-anchor="middle">9</text></g></svg><p>点按编号换景。图中位置为模型示意，不作实地导航。</p></div></dialog>
+<dialog id="guide"><div class="row"><div><div class="sub">FIELD NOTES　/　佛山 · 顺德</div><h2>水岸之间</h2></div><button class="ctrl close" aria-label="关闭"></button></div>
+<p>从万科缤纷四季南区走向 NCC 公园，楼群渐渐让出天空。先仰望高层住宅与商铺，再沿缤纷二路看车行桥如何跨过新城河，最后在低处看花岛与屋檐落在水里的倒影。</p>
+<h3>如何游览</h3><p>拖动或用方向键转动视角，滚轮、双指或 ＋／－ 调整远近。点选场景内的标记，或按数字 1 至 9 换景。空格启停自动导览，H 键收起界面，轻点画面可恢复。九个视点均由 Blender 渲染。打开「全部机位」下的「位置图」，可按沿途地标切换视点。</p>
+<h3>从桥到公园</h3><p>2023 年，缤纷二路桥通车。约 68 米长的桥面设置绿色非机动车道、花箱及玻璃栏杆，桥下留出慢行空间。2024 年 9 月，新城南公园开放。此后，草地活动、桨板与沿岸餐饮逐步进入画面。</p>
+<h3>重建边界</h3><p>这是以街区方位、工程记录、航拍和现场照片为参考的室外艺术重建。画面综合了多个年份。楼栋和店面细部、树木、人物、部分路径与远景经过推演，未逐栋实测，不含住宅内部，不宜作为施工或导航依据。天空为外地光照素材。</p>
+<h3>选用资料</h3><p id="refs"></p></dialog>
+<script>
+const $=s=>document.getElementById(s),R=Math.PI/180,clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+const ico={
+auto:'M7 4l13 8-13 8z',pause:'M8 5v14m8-14v14',info:'M12 10v7m0-11v.7 M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0',clean:'M3 3l18 18M9 5q9-2 13 7l-3 4M5 7l-3 5q5 9 14 6M9 10a3.5 3.5 0 0 0 5 5',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',prev:'M6 5v14M18 5L8 12l10 7z',next:'M18 5v14M6 5l10 7-10 7z',all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',plus:'M4 12h16M12 4v16',minus:'M4 12h16',close:'M5 5l14 14M19 5L5 19',go:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0'}
+function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ico[n]+'"/></svg>'}
+Object.keys(ico).forEach(n=>{if($(n))$(n).innerHTML=icon(n)})
+document.querySelectorAll('.close').forEach(b=>{b.innerHTML=icon('close');b.onclick=()=>b.closest('dialog').close()})
+$('all').innerHTML+='<span>全部机位</span>'
+const stations=[{"title": "陈村水岸", "short": "水岸全景", "tag": "OVERVIEW", "yaw": 38, "pitch": -17, "fov": 51, "text": "从南涌向北看，住宅、车行桥与花岛沿新城河展开。", "links": [[1, 24, -8], [5, 47, -30], [8, 66, -17], [7, 12, -43]]}, {"title": "万科缤纷四季南区", "short": "南区西门", "tag": "RESIDENCES", "yaw": 87, "pitch": 11, "fov": 65, "text": "临街商铺在门庭两侧展开，转过身便是陈村公园。", "links": [[2, 153, -2], [0, -81, 5]]}, {"title": "花乡中路", "short": "花乡中路", "tag": "STREET", "yaw": 136, "pitch": 7, "fov": 64, "text": "沿着行道树和商铺雨棚向南，缤纷二路就在前面。", "links": [[3, 169, -3], [1, -12, 1]]}, {"title": "缤纷二路桥", "short": "缤纷二路桥", "tag": "CROSSING", "yaw": -111, "pitch": 1, "fov": 63, "text": "花箱分开人行道与绿色骑行道。顺着玻璃栏杆，向南看新岸。", "links": [[4, -128, -9], [1, 6, 7], [5, -161, -5], [8, 143, -3]]}, {"title": "桥下剧场", "short": "桥下剧场", "tag": "UNDERPASS", "yaw": 163, "pitch": -4, "fov": 72, "text": "从桥下的阶梯座席出发，沿着水边走向开阔的草坪。", "links": [[5, 178, -4], [3, 3, -1]]}, {"title": "湖心花岛", "short": "湖心花岛", "tag": "GARDEN", "yaw": 69, "pitch": 3, "fov": 59, "text": "木栈道伸进水面，岛上的两条环路在花境中相交。", "links": [[6, 81, 1], [7, -65, 2], [3, 24, 0]]}, {"title": "花船驿站", "short": "花船驿站", "tag": "PAVILION", "yaw": 34, "pitch": 4, "fov": 53, "text": "贴近水面，观察锈色折檐、长窗与临湖露台。", "links": [[5, -49, -1], [8, 61, 2], [7, -76, 0]]}, {"title": "夕阳虹桥", "short": "夕阳虹桥", "tag": "SUNSET BRIDGE", "yaw": 42, "pitch": 0, "fov": 67, "text": "在拱桥中央回望花岛，木栏杆的影子横过桥面。", "links": [[5, 85, -4], [4, 23, 0], [0, -155, 18]]}, {"title": "新岸街区", "short": "新岸街区", "tag": "LAKESIDE", "yaw": -14, "pitch": 7, "fov": 66, "text": "蓝黄店面和浅色外墙并排，露天座位朝向草地。", "links": [[6, -79, 0], [0, -117, 19], [3, -41, 4]]}], images=["v/hd0.jpg", "v/hd1.jpg", "v/hd2.jpg", "v/hd3.jpg", "v/hd4.jpg", "v/hd5.jpg", "v/hd6.jpg", "v/hd7.jpg", "v/hd8.jpg"], thumbs=["v/t0.jpg", "v/t1.jpg", "v/t2.jpg", "v/t3.jpg", "v/t4.jpg", "v/t5.jpg", "v/t6.jpg", "v/t7.jpg", "v/t8.jpg"], sources=[["南区位置", "https://www.amap.com/place/B0FFGA3GK1"], ["公园位置", "https://www.amap.com/place/B0K21UUD7L"], ["Esri 影像", "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"], ["楼盘分期", "https://house.leju.com/fs/51818/xinxi/"], ["桥梁通车记录", "https://fs0757.com/home/article/view/id/642651.html"], ["公园建设", "https://www.foshanplus.com/news/300185907.html"], ["开园与航拍", "https://app.shundeplus.com/index.php/m/a/214357.html"], ["艺文周实景", "https://app.shundeplus.com/phone/index/article/id/215591.html"], ["湖畔摄影", "https://app.shundeplus.com/phone/index/article/id/227215.html"], ["店铺访谈", "https://app.shundeplus.com/phone/index/article/id/237510.html"], ["天空素材 · Poly Haven", "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"]];
+for(const [s,u] of sources){let a=document.createElement('a');a.textContent=s;a.href=u;a.target='_blank';a.rel='noopener';$('refs').append(a)}
+const cn=$('scene'),gl=cn.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+let pos,tex,canvas2,yaw=0,pit=0,fov=60,i=0,img=null,seq=0,playing=false,stamp=0,last=0,pins=[],shown=false;
+if(gl){
+ const program=gl.createProgram()
+ function shader(type,code){
+  let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s))
+  gl.attachShader(program,s)
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec2 xy; varying vec2 v; void main(){v=xy;gl_Position=vec4(xy,0.,1.);}')
+ shader(gl.FRAGMENT_SHADER,'precision highp float; varying vec2 v; uniform vec4 cam; uniform sampler2D pano; void main(){vec3 d=vec3(v.x*cam.w*cam.z,v.y*cam.z,1.); float n=d.z*cos(cam.y)-d.y*sin(cam.y); float h=d.z*sin(cam.y)+d.y*cos(cam.y); float u=0.5+(atan(d.x,n)+cam.x)/6.283185307;float y=0.5-atan(h,length(vec2(d.x,n)))/3.141592654; gl_FragColor=texture2D(pano,vec2(u,y));}')
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program);let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+ let a=gl.getAttribLocation(program,'xy');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)
+ pos=gl.getUniformLocation(program,'cam');tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+}else canvas2=cn.getContext('2d')
+function resize(){let s=Math.min(devicePixelRatio,2,3500/innerWidth);cn.width=innerWidth*s;cn.height=innerHeight*s;if(gl)gl.viewport(0,0,cn.width,cn.height);draw()}
+function draw(){
+ if(!img)return;pit=clamp(pit,-84,84);fov=clamp(fov,28,98);
+ let z=Math.tan(fov*R*.5),w=innerWidth,h=innerHeight
+ if(gl){gl.uniform4f(pos,yaw*R,pit*R,z,w/h);gl.drawArrays(gl.TRIANGLES,0,3)}
+ else{let H=cn.height*180/fov,W=H*2,Y=cn.height/2-H*.5+pit/180*H;Y=clamp(Y,cn.height-H,0)
+ for(let j=-2;j<=2;j++)canvas2.drawImage(img,Math.round(cn.width/2-W*(.5+(yaw%360)/360)+j*W),Y,Math.ceil(W)+1,H)}
+ const occupied=[]
+ for(let [b,az,el] of pins){
+  const da=(az-yaw)*R,ph=el*R,p=pit*R,q=Math.cos(ph)*Math.cos(da),v=q*Math.cos(p)+Math.sin(ph)*Math.sin(p);
+  let x=w/2+h*.5*Math.cos(ph)*Math.sin(da)/(v*z),y=h/2-h*.5*(Math.sin(ph)*Math.cos(p)-q*Math.sin(p))/(v*z)
+  const on=gl&&v>.03&&x>61&&x<w-61&&y>130&&y<h-(w>820?166:222)&&!occupied.some(pt=>Math.abs(x-pt[0])<112&&Math.abs(y-pt[1])<75)
+  if(on){b.style.left=x+'px';b.style.top=y+'px';occupied.push([x,y])}
+  b.style.visibility=on?'visible':'hidden';b.style.opacity=on?1:0
+ }
+}
+const loaded=new Map()
+function uploadPhoto(picture){
+ img=picture
+ if(gl){gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D)}
+}
+function requestHD(n,key){
+ if(loaded.has(n)||navigator.connection?.saveData||(gl&&gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096))return
+ const hi=new Image();hi.decoding='async';hi.fetchPriority='low'
+ hi.onload=()=>{
+  if(seq!==key||n!==i)return
+  loaded.set(n,hi)
+  if(loaded.size>2)loaded.delete(loaded.keys().next().value)
+  uploadPhoto(hi);draw()
+ };hi.src=images[n]
+}
+function jump(n,auto=false){
+ if(shown)$('tip').style.display='none';
+ if(!auto)play(false)
+ const key=++seq;n=(n+stations.length)%stations.length;const s=stations[n]
+ if(shown)$('curtain').classList.add('loading')
+ const pic=loaded.get(n)||new Image()
+ $('status').hidden=true
+ const waiting=setTimeout(()=>{if(key===seq){$('status').textContent='正在载入'+s.short+'…';$('status').hidden=false}},750)
+ function failed(){
+  if(key!==seq)return;clearTimeout(waiting);play(false);$('curtain').classList.remove('loading')
+  $('status').textContent='图片加载失败，点此重试';$('status').hidden=false;$('status').onclick=()=>jump(n)
+ }
+ function ready(){if(key!==seq)return;clearTimeout(waiting);$('status').hidden=true
+  function commit(){
+   if(key!==seq)return
+   i=n;yaw=s.yaw;pit=s.pitch;fov=innerWidth/innerHeight<1.08?Math.min(93,s.fov+21):s.fov;
+   uploadPhoto(pic)
+   $('name').textContent=s.title;$('desc').textContent=s.text;$('number').textContent='0'+(i+1)+'    /    09　　 '+s.tag
+   $('pins').replaceChildren();pins=[]
+   for(let [k,a,e] of s.links){
+    let b=document.createElement('button');b.className='pin';b.innerHTML='<span>'+stations[k].short+'</span><b>'+icon('go')+'</b>';b.onclick=()=>jump(k);$('pins').append(b);pins.push([b,a,e])
+   }
+   for(let id of ['dots','grid'])Array.from($(id).children).forEach((b,k)=>{b.classList.toggle('current',k===n);b.setAttribute('aria-current',k===n?'location':'false')})
+   stamp=performance.now();draw();$('curtain').classList.remove('loading');shown=true;requestHD(n,key)
+  }
+  if(!shown)commit();else setTimeout(commit,145)
+ }
+ if(loaded.has(n))ready()
+ else{
+  pic.onload=ready;pic.onerror=()=>{if(seq===key){pic.onerror=failed;pic.src=images[n]}}
+  pic.fetchPriority='high';pic.src='v/lite'+n+'.jpg'
+ }
+}
+function play(state){
+ playing=state;stamp=performance.now();$('auto').innerHTML=icon(state?'pause':'auto')+'<span>'+(state?'暂停导览':'自动导览')+'</span>';$('auto').classList.toggle('active',state);$('auto').setAttribute('aria-pressed',String(state));$('progress').style.width='0'
+}
+function animate(t){
+ if(playing&&img){
+  yaw+=Math.min((t-last)/1000,.06)*1.75
+  const p=(t-stamp)/10500;$('progress').style.width=100*p+'%';draw()
+  if(p>=1){stamp=t;jump(i+1,true)}
+ }
+ last=t;requestAnimationFrame(animate)
+}
+for(let [j,s] of stations.entries()){
+ let b=document.createElement('button');b.setAttribute('aria-label',s.title);b.dataset.name=s.short;b.onclick=()=>jump(j);$('dots').append(b)
+ let card=document.createElement('button');card.className='view';card.innerHTML='<img alt="" data-src="'+thumbs[j]+'"><span><b>0'+(j+1)+'</b>'+s.short+'</span>';card.onclick=()=>{$('gallery').close();jump(j)};$('grid').append(card)
+}
+let pointers=new Map(),distance=0,start,moved
+function dist(){let [a,b]=[...pointers.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+cn.onpointerdown=e=>{
+ if(playing)play(false)
+ cn.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);start=[e.clientX,e.clientY];moved=false
+ if(pointers.size===2)distance=dist()
+ $('tip').style.opacity=0
+}
+cn.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return
+ let [x,y]=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+ if(Math.hypot(start[0]-e.clientX,start[1]-e.clientY)>3)moved=true
+ if(pointers.size===2){const d=dist();if(distance&&d>1)fov*=distance/d;distance=d;moved=true}
+ else{yaw-=(e.clientX-x)*fov/innerHeight;pit+=(e.clientY-y)*fov/innerHeight}draw()
+}
+function hide(){document.body.classList.toggle('hide');$('pins').hidden=document.body.classList.contains('hide');$('tip').style.display='none'}
+cn.onpointerup=e=>{if(!moved&&pointers.size===1&&document.body.classList.contains('hide'))hide();pointers.delete(e.pointerId)}
+cn.onpointercancel=e=>pointers.delete(e.pointerId)
+cn.addEventListener('wheel',e=>{e.preventDefault();if(playing)play(false);fov+=e.deltaY*.045;draw()},{passive:false})
+cn.ondblclick=()=>jump(i)
+$('auto').onclick=()=>play(!playing)
+$('clean').onclick=hide
+$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1)
+$('minus').onclick=()=>{fov+=8;draw()};$('plus').onclick=()=>{fov-=8;draw()}
+$('all').onclick=()=>{play(false);$('gallery').showModal()}
+$('info').onclick=()=>{play(false);$('guide').showModal()}
+if(!document.fullscreenEnabled)$('full').style.display='none'
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()}))
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]'))return
+ const k=e.key
+ if(k==' '){e.preventDefault();play(!playing);return}
+ if(k==='h'||k==='H'||(k==='Escape'&&document.body.classList.contains('hide'))){hide();return}
+ if(/^[1-9]$/.test(k)){jump(+k-1);return}
+ if(k=='ArrowRight')yaw+=6;else if(k=='ArrowLeft')yaw-=6;else if(k=='ArrowUp')pit+=5;else if(k=='ArrowDown')pit-=5;else if(k=='+'||k=='=')fov-=6;else if(k=='-')fov+=6;else return
+ e.preventDefault();play(false);draw()
+}
+const points=document.querySelectorAll('.poi');
+points.forEach((p,k)=>{p.onclick=()=>{$('gallery').close();jump(k)};p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick()}}})
+$('mode').onclick=()=>{let v=!$('grid').hidden;$('grid').hidden=v;$('diagram').hidden=!v;$('mode').textContent=v?'缩略图':'位置图';points.forEach((p,k)=>p.classList.toggle('active',k===i))}
+$('all').onclick=()=>{play(false);document.querySelectorAll('#grid img[data-src]').forEach(a=>{a.src=a.dataset.src;delete a.dataset.src});points.forEach((p,k)=>p.classList.toggle('active',k===i));$('gallery').showModal()}
+window.addEventListener('resize',resize);resize();jump(0);requestAnimationFrame(animate);setTimeout(()=>$('tip').style.opacity=0,4400);setTimeout(()=>$('tip').style.display='none',5200)
+</script></body></html>
