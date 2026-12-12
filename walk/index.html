@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta content="895fcc51b8ca" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="6603802b9c0c" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -261,7 +261,7 @@ video{width:100%}
 }
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[];window.BIN_LENGTH=2411655;window.RES={"district.bin": "district.bin?v=701fdbf3", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};</script>
+<script>window.MOVIES=[2, 4, 5];window.PARTS=[["mesh/0-8947a2107d.bin", 482331], ["mesh/1-956d454d61.bin", 482331], ["mesh/2-5818804d8a.bin", 482331], ["mesh/3-aea83517e9.bin", 482331], ["mesh/4-275bea3b87.bin", 482331]];window.BIN_LENGTH=2411655;window.RES={"district.bin": "district.bin?v=701fdbf3", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"2": "ed0e8fc7", "4": "cc5310e0", "5": "17df7dd9"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -1724,7 +1724,7 @@ function playFilm(j){
  if(!MOVIES.includes(j))return;
  let dlg=$('film'),v=dlg.querySelector('video');
  dlg.querySelector('h2').textContent=POI[j]?.name||'水岸之间';
- clearKeys();audio.setQuiet(true);dlg.showModal();$('filmMsg').textContent='';v.loop=true;
+ clearKeys();audio.setQuiet(true);dlg.showModal();$('filmMsg').textContent='';v.loop=true;v.muted=!audio.value;
  v.onplaying=()=>$('filmMsg').textContent='';
  v.onerror=()=>{if(v.getAttribute('src'))$('filmMsg').textContent='短片未载入，请检查网络后重试。'};
  let local=$('local-film-'+j);
@@ -1821,20 +1821,39 @@ async function district(){
   const a=Uint8Array.from(atob(window.PACKED.bin),c=>c.charCodeAt(0));
   return new Blob([a]).stream()
  }
- let res;
- for(let attempt=0;attempt<3;attempt++){
-  try{
-   let abort=new AbortController(),timer=setTimeout(()=>abort.abort(),attempt?60000:38000);
-   res=await fetch(window.RES?.['district.bin']||'district.bin',{signal:abort.signal});
-   if(!res.ok){clearTimeout(timer);throw Error('场景文件暂不可用')}
-   let r=res.body.getReader(),sz=Number(res.headers.get('content-length'))||2411655,n=0,buf=[];
-   for(;;){let {done,value}=await r.read();if(done)break;buf.push(value);n+=value.length;meter('载入街区　'+Math.min(99,Math.floor(n/sz*100))+'%',6+Math.min(72,n/sz*72))}
-   clearTimeout(timer);
-   let payload=new Blob(buf);
-   if(window.BIN_LENGTH&&payload.size!==window.BIN_LENGTH)throw Error('模型数据不完整');
-   return payload.stream()
-  }catch(e){if(attempt===2)throw Error('网络连接不稳定，未能载入街区。');meter('正在重连…',4);await new Promise(r=>setTimeout(r,780*(attempt+1)))}
+ const parts=window.PARTS||[['district.bin',window.BIN_LENGTH||2411655]];
+ const loaded=parts.map(()=>0),total=parts.reduce((a,p)=>a+p[1],0);
+ let last=0;
+ function tick(){
+   const value=loaded.reduce((a,b)=>a+b,0)/total;
+   last=Math.max(last,value);
+   meter('载入街区　'+Math.min(99,Math.floor(last*100))+'%',6+Math.min(72,last*72))
  }
+ async function requestPart([url,size],i){
+  for(let attempt=0;attempt<3;attempt++){
+   let ctl=new AbortController(),timer;
+   const extend=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),(attempt?[22000,27000,39000][attempt]:17000))};
+   try{
+    extend();
+    const res=await fetch(url,{signal:ctl.signal,cache:attempt?'reload':'default'});
+    if(!res.ok)throw Error('街区文件错误');
+    const reader=res.body.getReader(),buf=[];let n=0;
+    for(;;){
+     let {done,value}=await reader.read();if(done)break;
+     extend();buf.push(value);n+=value.length;
+     loaded[i]=n;tick()
+    }
+    if(n!==size)throw Error('模型分段不完整');
+    return new Blob(buf)
+   }catch{
+    if(attempt===2)throw Error('网络连接不稳定，未能载入街区。');
+    loaded[i]=0;meter('正在重连　'+Math.min(99,Math.floor(last*100))+'%',6+last*72);
+    await new Promise(r=>setTimeout(r,590*(attempt+1)+i*80))
+   }finally{clearTimeout(timer)}
+  }
+ }
+ const chunks=await Promise.all(parts.map(requestPart));
+ return new Blob(chunks).stream()
 }
 async function boot(){
  meter('正在载入街区',6);
