@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta content="ac9cff54991c" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="2b2dfedb9173" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -244,6 +244,7 @@ video{width:100%}
  #joystick{width:94px;bottom:var(--bot)}
  #mini{width:72px}
  #locator{top:69px}
+ @media(min-width:500px){
  #atlas .pane{grid-template-columns:34% 66%;grid-template-rows:1fr auto}
  #plan{grid-area:1/2/2/3}
  .directory{grid-area:1/1/3/2}.sectionHead{display:none}
@@ -253,6 +254,7 @@ video{width:100%}
  #memo{display:none}#routes{margin-top:6px}
  #routes button{height:36px}
  #dest b{font-size:16px}
+ }
  #bottom{width:auto;flex-wrap:nowrap}
  #bottom #cinema{position:static}
  #sprint{bottom:calc(var(--bot) + 56px)}
@@ -274,9 +276,48 @@ video{width:100%}
  #follow #speed{padding:6px 8px}
 }
 @media(max-width:352px){#follow:not([hidden]){top:calc(var(--top) + 102px)}#mini{width:72px}}
+
+#photo .manualActions{justify-content:space-between}
+#savePhoto:not([href]){opacity:.63;pointer-events:none}
+#photo #print button{padding:8px 15px}
+#shot{max-height:58dvh}
+@media(max-width:560px){
+ #photo #print button{padding:8px 10px;font-size:13px}
+ #savePhoto{min-width:98px}
+}
+@media(max-width:380px){
+ #photo .inside{padding:21px 14px}
+ #photo #print button{padding:7px 8px;font-size:12px}
+ #savePhoto{height:38px;min-width:83px;font-size:12px;padding:0 10px}
+ #savePhoto i{display:none}
+}
+@media(max-height:460px){
+ #photo .inside{padding:10px 20px}
+ #photo .inside>small,#photo h2{display:none}
+ #photo .manualActions{margin-top:9px}
+ #shot{max-height:62dvh}
+}
+
+#ruler{position:absolute;top:16px;left:126px;background:#fdfbf4f5;color:#22493e;font-size:13px;padding:10px 14px;border-radius:24px;gap:6px;box-shadow:0 2px 7px #0e39322b;z-index:3}
+#ruler svg{width:17px;height:17px}
+#ruler[aria-pressed=true],#measureBtns .primary{background:#21453e;color:#fff}
+#measureBtns{display:flex;gap:9px}
+#measureBtns button{font-size:14px;padding:0 18px}
+#atlas.measuring #mosaic{cursor:crosshair}
+#atlas.measuring #mapPins{display:none}
+#atlas.measuring #mapscale{pointer-events:none}
+@media(max-width:790px),(max-height:540px){
+ #measureBtns{gap:5px}
+ #measureBtns button{font-size:13px;flex:1;letter-spacing:0;padding:0 4px}
+ #measureBtns #spanMain{flex:1.2}
+}
+@media(max-height:540px){#measureBtns{margin-top:6px}#measureBtns button{height:36px}}
+@media(max-width:359px){#measureBtns button{font-size:12px}#atlas.measuring #dest b{font-size:14px}}
+@media(max-width:370px){#details{padding:7px 13px 13px}#memo{font-size:12px;line-height:1.46;margin:6px 0 8px}}
+@media(max-width:499px) and (max-height:500px){#memo{display:none}#routes{margin-top:6px}}
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[0, 1, 2, 3, 4, 5, 7];window.PARTS=[["mesh/0-05511035b5.bin", 483194], ["mesh/1-1addac6c4c.bin", 483194], ["mesh/2-29edd672b3.bin", 483194], ["mesh/3-1df726c200.bin", 483194], ["mesh/4-ba28ab7171.bin", 483193]];window.BIN_LENGTH=2415969;window.RES={"district.bin": "district.bin?v=4bbab9d4", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "1": "c060d684", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9", "7": "2daa1ef1"};</script>
+<script>window.MOVIES=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];window.PARTS=[["mesh/0-85418b6329.bin", 484022], ["mesh/1-46b441b6cc.bin", 484022], ["mesh/2-4606094489.bin", 484022], ["mesh/3-61420962a6.bin", 484022], ["mesh/4-120968ea18.bin", 484024]];window.BIN_LENGTH=2420112;window.RES={"district.bin": "district.bin?v=adfbc100", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "1": "c060d684", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9", "6": "1414df0c", "7": "2daa1ef1", "8": "5ad61cde", "9": "7a3c3531"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -324,8 +365,8 @@ video{width:100%}
 <div class="sectionHead"><div><small>CHENCUN　 /　 01 – 10</small><h2>探索地图</h2></div><span id="score"></span></div>
 <div id="places"></div>
 </section>
-<section id="plan"><canvas id="mosaic"></canvas><div id="mapPins"></div><div id="mapscale"></div><button id="trail" aria-pressed="false"><i data-i="walk"></i>全程漫步</button><div id="zoomBtns"><button id="zoomIn" data-i="plus" title="放大"></button><button id="zoomOut" data-i="minus" title="缩小"></button><button id="center" data-i="locate" title="回到当前位置"></button></div></section>
-<div id="details"><div id="dest"><b></b><small></small></div><p id="memo"></p><div id="routes"><button id="backSelect" hidden class="ghost">返回选点</button><button id="startTour" hidden class="primary"><i data-i="play"></i>开始漫步</button><button id="pathBtn" class="ghost"><i data-i="walk"></i>沿路步行</button><button id="goBtn" class="primary"><i data-i="pin"></i><span>前往此处</span></button></div></div></div>
+<section id="plan"><canvas id="mosaic"></canvas><div id="mapPins"></div><div id="mapscale"></div><button id="trail" aria-pressed="false"><i data-i="walk"></i>全程漫步</button><button id="ruler" aria-pressed="false" title="量取模型平距"><i data-i="rule"></i>量距</button><div id="zoomBtns"><button id="zoomIn" data-i="plus" title="放大"></button><button id="zoomOut" data-i="minus" title="缩小"></button><button id="center" data-i="locate" title="回到当前位置"></button></div></section>
+<div id="details"><div id="dest"><b></b><small></small></div><p id="memo"></p><div id="measureBtns" hidden><button class="ghost" id="spanMain">缤纷二路桥</button><button class="ghost" id="spanPark">虹桥主跨</button><button class="primary" id="quitRule">退出量距</button></div><div id="routes"><button id="backSelect" hidden class="ghost">返回选点</button><button id="startTour" hidden class="primary"><i data-i="play"></i>开始漫步</button><button id="pathBtn" class="ghost"><i data-i="walk"></i>沿路步行</button><button id="goBtn" class="primary"><i data-i="pin"></i><span>前往此处</span></button></div></div></div>
 <button class="close" data-close data-i="x" title="关闭地图"></button>
 </dialog>
 <dialog id="manual">
@@ -350,7 +391,7 @@ video{width:100%}
 <div class="manualActions"><button id="home" class="ghost">返回片头</button><button id="clear" class="ghost">清除足迹</button><button id="ok" class="primary">完成</button></div></div>
 <button class="close" data-close data-i="x" title="关闭设置"></button>
 </dialog>
-<dialog id="photo"><div class="inside"><small>CHENCUN　 /　 PHOTO</small><h2>取景留念</h2><img id="shot" alt="当前角度的水岸场景"><div class="manualActions"><label><input id="print" type="checkbox" checked> 添加地点与日期</label><a download id="savePhoto" class="primary"><i data-i="download"></i>保存照片</a></div></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
+<dialog id="photo"><div class="inside"><small>CHENCUN　 /　 PHOTO</small><h2>取景留念</h2><img id="shot" alt="当前角度的水岸场景"><div class="manualActions"><div id="print" class="select" aria-label="照片样式"></div><a download id="savePhoto" class="primary"><i data-i="download"></i>保存照片</a></div></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
 <dialog id="film"><div class="inside"><small>CHENCUN　 /　 CINEMA</small><h2></h2><video controls playsinline preload="none"></video><p id="filmMsg"></p></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
 <script>
 'use strict';
@@ -1203,7 +1244,7 @@ function drawPlan(data){
 }
 function makeAtlas(data,grid){
  let base=drawPlan(data),mini=$('radar'),panel=$('mosaic'),dialog=$('atlas'),zoom=1,scale=1,cx=40,cy=0,w=0,h=0,chosen=0,custom=null,path=null,pins=[];
- let preview=false,legs=null;
+ let preview=false,legs=null,ruler=null,remember=null;
  let src=()=>isLanding?null:player,drag=new Map(),travel=0,clampY=0;
  function normalize(x,y){return [(x-cx)*scale+w/2,(cy-y)*scale+h/2]}
  function canvasSize(c){
@@ -1252,12 +1293,13 @@ function makeAtlas(data,grid){
   for(let [x,y,s,r]of names){
    let [a,b]=normalize(x,y);g.save();g.translate(a,b);g.rotate(r);g.font='500 '+clamp(11*scale,10,15)+'px system-ui';g.textAlign='center';g.strokeStyle='#f5f5e7b5';g.lineWidth=3;g.strokeText(s,0,0);g.fillStyle='#436651';g.fillText(s,0,0);g.restore()
   }
-  if(preview)line(g,legs.flatMap(leg=>leg.map(p=>normalize(p.x,p.y))),3.2);
+  if(ruler)drawLength(g);
+  else if(preview)line(g,legs.flatMap(leg=>leg.map(p=>normalize(p.x,p.y))),3.2);
   else if(path)line(g,path.map(p=>normalize(p.x,p.y)));
   let locations=[];
   const here=src()?normalize(player.x,player.y):null;
   if(here)locations.push(here);
-  for(let [j,btn] of pins.entries()){
+  if(!ruler)for(let [j,btn] of pins.entries()){
    let pt=POI[j]||custom;if(!pt){btn.hidden=true;continue}btn.hidden=false;
    let [x,y]=normalize(pt.x,pt.y),a=x,b=y;
    for(let k=0;k<10;k++){
@@ -1270,14 +1312,14 @@ function makeAtlas(data,grid){
    locations.push([a,b]);btn.style.left=a+'px';btn.style.top=b+'px';
    btn.classList.toggle('visited',found.has(j));btn.classList.toggle('active',!preview&&j===chosen)
   }
-  if(src()){
+  if(src()&&!ruler){
    let [a,b]=normalize(player.x,player.y);arrow(g,a,b,cam.yaw);
   }
   const metres=scale>=2.6?20:scale>=1.1?50:100;
   $('mapscale').style.width=metres*scale+'px';$('mapscale').textContent=metres+' m'
  }
  function select(id,reveal=true,scroll=true){
-  preview=false;$('trail').setAttribute('aria-pressed','false');$('goBtn').hidden=false;
+  stopRuler();preview=false;$('trail').setAttribute('aria-pressed','false');$('goBtn').hidden=false;
   $('backSelect').hidden=$('startTour').hidden=true;
   chosen=id;let item=POI[chosen]||custom;
   if(!item)return;let start=src();
@@ -1318,6 +1360,7 @@ function makeAtlas(data,grid){
   return legs
  }
  function displayTour(){
+  stopRuler();
   if(preview){select(chosen);return}
   if(!trailLegs()){$('memo').textContent='路线暂未接通，请选择单个地标。';return}
   preview=true;zoom=.955;cx=14;cy=0;
@@ -1329,6 +1372,59 @@ function makeAtlas(data,grid){
   $('memo').textContent='从南区西门出发，沿河过桥，环湖走访十站。每站停留 6 秒，途中可切换步速。手动移动即恢复自由探索。';
   Array.from($('places').children).forEach(btn=>btn.classList.remove('active'));detail()
  }
+ function lengthText(){return Math.hypot(ruler[1][0]-ruler[0][0],ruler[1][1]-ruler[0][1]).toFixed(1)+' m'}
+ function drawLength(g){
+  if(!ruler.length)return;
+  const points=ruler.map(p=>normalize(...p));
+  g.save();
+  g.lineCap='round';
+  if(points.length===2){
+   const [[x,y],[a,b]]=points;
+   g.beginPath();g.moveTo(x,y);g.lineTo(a,b);
+   g.strokeStyle='#fffced';g.lineWidth=5;g.stroke();g.strokeStyle='#a64a28';g.lineWidth=2.5;g.stroke();
+   const txt=lengthText(),mx=(x+a)/2,my=(y+b)/2;
+   g.font='bold 14px system-ui';g.textAlign='center';g.textBaseline='middle';
+   const width=g.measureText(txt).width+20;
+   const dx=Math.abs(x-a)<width+10&&Math.abs(y-b)>25?(mx+width+12<w?1:-1)*(width/2+10):0;
+   g.translate(mx+dx,my+(dx?0:my>95?-24:24));
+   g.beginPath();g.fillStyle='#1a4038';g.lineWidth=26;
+   g.strokeStyle=g.fillStyle;g.moveTo(-width/2+13,0);g.lineTo(width/2-13,0);g.stroke();
+   g.fillStyle='#fffdf6';g.fillText(txt,0,-.5);g.translate(-mx-dx,-my-(dx?0:my>95?-24:24));
+  }
+  for(let [x,y] of points){
+   g.beginPath();g.arc(x,y,5.5,0,Math.PI*2);g.fillStyle='#ab4625';g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke();
+  }
+  g.restore()
+ }
+ function stopRuler(){
+  if(!ruler)return;
+  ruler=null;dialog.classList.remove('measuring');$('ruler').setAttribute('aria-pressed','false');
+  $('routes').hidden=false;$('measureBtns').hidden=true;
+  if(remember){[cx,cy,zoom]=remember;remember=null}
+  detail()
+ }
+ function describeRule(subject='模型平距',info){
+  $('dest').children[0].textContent=subject;
+  $('dest').children[1].textContent=ruler.length===2?(subject==='模型平距'?'':'模型 ')+lengthText():ruler.length?'点选终点':'点选起点';
+  $('memo').textContent=info||'在图上依次点两处，查看水平直线距离。再点一次重新量取。读数仅供观察模型比例。';
+  detail()
+ }
+ function showRule(){
+  if(ruler){select(chosen,false,false);return}
+  remember=[cx,cy,zoom];preview=false;ruler=[];dialog.classList.add('measuring');
+  $('trail').setAttribute('aria-pressed','false');$('ruler').setAttribute('aria-pressed','true');
+  $('routes').hidden=true;$('measureBtns').hidden=false;
+  Array.from($('places').children).forEach(btn=>btn.classList.remove('active'));describeRule()
+ }
+ function spanPreset(park){
+  ruler=park?[[-86,-133.5],[-86,-154.5]]:[[-34,0],[34,0]];
+  zoom=1;detail();zoom=clamp((park?(h-138)/21:(w-116)/68)/scale,1,9);
+  cx=park?-86:0;cy=park?-144:0;
+  describeRule(park?'夕阳虹桥主跨':'缤纷二路桥全长',park?'两点为模型中两座桥墩的中心。仅标出中间一跨，不含两侧接坡。':'两点为主桥段的两端。模型按通车资料所记约 68 米设置，未计引道。')
+ }
+ $('ruler').onclick=$('quitRule').onclick=showRule;
+ $('spanMain').onclick=()=>spanPreset(false);
+ $('spanPark').onclick=()=>spanPreset(true);
  $('trail').onclick=displayTour;
  $('backSelect').onclick=()=>select(chosen);
  $('startTour').onclick=()=>{dialog.close();startStroll(legs)};
@@ -1364,15 +1460,20 @@ function makeAtlas(data,grid){
  panel.onpointerup=e=>{
   drag.delete(e.pointerId);if(travel>7||drag.size)return;
   let [a,b]=coords(e),x=cx+(a-w/2)/scale,y=cy-(b-h/2)/scale;
+  if(ruler){
+   if(x<X0||x>X0+GW/4||y<Y0||y>Y0+GH/4){$('memo').textContent='请在地图范围内点选。';return}
+   if(ruler.length===2)ruler=[];
+   ruler.push([x,y]);describeRule();return
+  }
   let p=grid.safe(x,y,10,10);
   if(!p){$('memo').textContent='选中的位置在水中、建筑内或探索区域外，请点选陆地或桥面。';return}
   custom={...p,id:10,name:'自选位置',note:'地图向上朝陈村公园。拖动可平移，滚轮或双指缩放，点击可重新选择位置。',yaw:cam.yaw,pitch:0};select(10)
  };
  $('zoomIn').onclick=()=>adjust(1.45);$('zoomOut').onclick=()=>adjust(1/1.45);
- $('center').onclick=()=>{let a=src()||POI[chosen]||custom;cx=a.x;cy=a.y;zoom=1.9;detail()};
+ $('center').onclick=()=>{let a=src()||POI[chosen]||custom;cx=a.x;cy=a.y;zoom=1.9;if(ruler){ruler=[];describeRule()}else detail()};
  $('goBtn').onclick=()=>{dialog.close();arrive(POI[chosen]||custom)};
  $('pathBtn').onclick=()=>{if(path){dialog.close();followPath(path,POI[chosen]||custom)}};
- dialog.addEventListener('close',()=>drag.clear());
+ dialog.addEventListener('close',()=>{drag.clear();stopRuler()});
  window.addEventListener('resize',detail);
  return {open,small,detail,select,trailLegs}
 }
@@ -1433,6 +1534,7 @@ function soundscape(){
 'use strict';
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const svg={
+ rule:'M2 16 16 2l6 6-14 14Z M5 13l3 3 M8 10l1.8 1.8 M11 7l3 3 M14 4l1.8 1.8',
  walk:'M13 3.6a1.65 1.65 0 1 1 .001 0 M7 13l1-4 4.2-2 3.1 4.3 3.7 1.2M12.2 7l-1 7 4 2.2L17 22M11.1 14 9 19 5 22',
  run:'M16 4a1.75 1.75 0 1 1 .001 0 M6 10l3-3 5 1.3 2.7 4.3 4.2-1.7M14 8.3 10.4 14l5 1.8.8 5.4M10.4 14 7 18l-5-1.7',
  fly:'M3 12.8 21 3l-5.3 19-4.3-8.4L3 12.8ZM11.4 13.6 21 3',
@@ -1862,7 +1964,11 @@ document.addEventListener('fullscreenchange',()=>{$('full').innerHTML=icon(docum
 for(let e of document.querySelectorAll('[data-close]'))e.onclick=()=>e.closest('dialog').close();
 for(let dialog of document.querySelectorAll('dialog')){
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;let b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
- dialog.onclose=()=>{prev=performance.now();clearKeys();if(dialog.id==='film'){let v=dialog.querySelector('video');v.pause();if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load();audio.setQuiet(false)}}
+ dialog.onclose=()=>{prev=performance.now();clearKeys();if(dialog.id==='photo'){
+  ++photoRequest;
+  sourcePhoto=null;if(photoLink)URL.revokeObjectURL(photoLink);photoLink=null;
+  $('shot').removeAttribute('src');$('savePhoto').removeAttribute('href')
+ }if(dialog.id==='film'){let v=dialog.querySelector('video');v.pause();if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load();audio.setQuiet(false)}}
 }
 function playFilm(j){
  if(!MOVIES.includes(j))return;
@@ -1879,25 +1985,82 @@ function playFilm(j){
  v.play().catch(()=>{})
 }
 $('cinema').onclick=()=>playFilm(filmID);
-let sourcePhoto=null,photoLink=null,photoName='';
+let sourcePhoto=null,photoLink=null,photoName='',printStyle=1,photoRequest=0;
+function keepsake(src,day){
+ const sheet=document.createElement('canvas'),g=sheet.getContext('2d'),wide=src.width>1.24*src.height;
+ const W=sheet.width=wide?2480:1440,edge=wide?55:40,width=W-2*edge;
+ let picH=Math.round(src.height*width/src.width),y=edge+picH;
+ const H=sheet.height=y+(wide?365:494);
+ const forest='#1c4038',leaf='#4e6758',ochre='#b04c29',paper='#f7f4ea',cream='#fbf9ed';
+ g.fillStyle=paper;g.fillRect(0,0,W,H);
+ g.imageSmoothingQuality='high';
+ g.drawImage(src,edge,edge,width,picH);
+ function write(value,x,dy,size,style=0,color=forest,align='left'){
+  g.font=(style===1?'600 ':style===2?'italic ':'500 ')+size+'px '+(style===1?'"Songti SC","STSong","Noto Serif CJK SC",serif':style===2?'Georgia,serif':'"PingFang SC",system-ui,sans-serif');
+  g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(value,x,y+dy)
+ }
+ function rule(x,x2,dy,tone,stroke){
+  g.beginPath();g.moveTo(x,y+dy);g.lineTo(x2,y+dy);g.strokeStyle=tone;g.lineWidth=stroke;g.stroke()
+ }
+ const foundAll=found.size===10;
+ let x=edge+11;
+ g.save();g.translate(x,y+(wide?63:53));g.scale(2.1,2.1);
+ g.lineWidth=1.9;g.strokeStyle=ochre;g.lineCap='round';
+ for(let u of [21,28]){g.beginPath();g.moveTo(1,u);g.quadraticCurveTo(10,u-6,20,u);g.quadraticCurveTo(30,u+6,39,u);g.stroke()}
+ g.beginPath();g.arc(20,17,11,Math.PI+.25,Math.PI*2-.25);g.stroke();g.restore();
+ write('水岸之间    /    顺德陈村',x+119,wide?98:86,39,1,leaf);
+ write(photoName,x,wide?196:184,wide?96:85,1);
+ write(day+'     ·     '+skies[cam.light].name+'     /     三维漫游',x+4,wide?283:263,wide?35:33,0,leaf);
+ const x0=wide?909:x+27,x1=wide?1963:W-edge-25,axis=wide?226:413;
+ if(wide){g.fillStyle='#d9d8c8';g.fillRect(781,y+62,3,233)}
+ const sx=wide?x0-19:x,sy=wide?105:342;
+ write(foundAll?'十站集齐':'游园足迹',sx,sy,wide?44:36,1,foundAll?ochre:forest);
+ write(pad(found.size)+' / 10',wide?x1+14:x1+24,sy,wide?49:40,2,leaf,'right');
+ rule(x0,x1,axis,'#a2b3a2',3);
+ for(let k=0;k<10;k++){
+  let u=x0+(x1-x0)*k/9,here=found.has(k),r=wide?39:33;
+  g.beginPath();g.arc(u,y+axis,r,0,2*Math.PI);
+  g.fillStyle=here?(POI[k].name===photoName?ochre:forest):paper;g.fill();g.strokeStyle=here?g.fillStyle:'#a3b4a3';g.lineWidth=3;g.stroke();
+  write(pad(k+1),u,axis+1,wide?30:27,2,here?cream:leaf,'center')
+ }
+ const stamp=["000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000111111101001100100111101001111111000000","000000100000100100100010100010101000001000000","000000101110100001010010001110001011101000000","000000101110100100101010100010001011101000000","000000101110101011110101001101001011101000000","000000100000101000111110110110001000001000000","000000111111101010101010101010101111111000000","000000000000000001001100111111000000000000000","000000011111110010101111011011000110001000000","000000101110010000010111011111001101101000000","000000111010101001011101001100010010110000000","000000110100010000101101100110110011101000000","000000101001110100001010011011110111011000000","000000111100001100010001100101101000011000000","000000001111111011101000101000111101110000000","000000100001010011000010000101011111100000000","000000101011101101111111000001110110001000000","000000001010000000010100111011001101101000000","000000100111111001100110101110111110100000000","000000101100000011001010111101001111101000000","000000011110111110100101000011110111000000000","000000101000000001000101101101001001001000000","000000101001110110011111010000000011010000000","000000100010000110100000111100001100110000000","000000101000100010101110010000111110001000000","000000000000001111110100011010100010101000000","000000111111101000011110000001101010110000000","000000100000101010100010011111100011110000000","000000101110101100010100010000111111010000000","000000101110101000011010000001010011001000000","000000101110101100101101101101001101000000000","000000100000101111011101011111000011100000000","000000111111100011111010010001111100010000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000"];
+ const module=5,q=W-edge-module*stamp.length-6,top=wide?y+39:y+31;
+ g.fillStyle=cream;g.fillRect(q,top,225,225);
+ g.fillStyle=forest;
+ for(let j=0;j<stamp.length;j++)for(let i=0;i<stamp.length;i++)if(stamp[j][i]==='1')g.fillRect(q+i*module,top+j*module,module,module);
+ write('扫码进入漫游',q+112.5,wide?288:271,27,0,leaf,'center');
+ return sheet
+}
 function formatPhoto(){
+ if(!sourcePhoto)return;
  let im=document.createElement('canvas');im.width=sourcePhoto.width;im.height=sourcePhoto.height;
  let g=im.getContext('2d');g.drawImage(sourcePhoto,0,0);
  let W=im.width,H=im.height,sz=Math.min(W,H)*.041,m=sz*1.31;
  const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}).replaceAll('-','.');
- if($('print').checked){
+ const revision=++photoRequest;
+ $('savePhoto').removeAttribute('href');
+ if(printStyle===2)im=keepsake(sourcePhoto,day);
+ else if(printStyle===1){
   let grad=g.createLinearGradient(0,H,0,H-5.1*sz);grad.addColorStop(0,'#071919b8');grad.addColorStop(1,'#07191900');
   g.fillStyle=grad;g.fillRect(0,H-5.1*sz,W,5.1*sz);
   g.fillStyle='#fffdeb';g.font='600 '+sz+'px "Songti SC",serif';g.fillText(photoName,m,H-m*1.35);
   g.font='500 '+sz*.49+'px system-ui';g.fillStyle='#ffdf9c';g.fillText('顺德陈村　 /　 '+skies[cam.light].name,m,H-.68*m);
   g.textAlign='right';g.fillStyle='#fffbe9';g.font='500 '+sz*.49+'px Arial';g.fillText(day,W-m,H-.68*m)
  }
- if(photoLink)URL.revokeObjectURL(photoLink);
  im.toBlob(blob=>{
-  if(!blob)return;
-  photoLink=URL.createObjectURL(blob);$('shot').src=photoLink;$('savePhoto').href=photoLink;$('savePhoto').download='陈村 · '+photoName+' '+day+'.jpg'
- },'image/jpeg',.95)
+  if(!blob||revision!==photoRequest)return;
+  if(photoLink)URL.revokeObjectURL(photoLink);
+  photoLink=URL.createObjectURL(blob);$('shot').src=photoLink;$('savePhoto').href=photoLink;
+  $('savePhoto').download=(printStyle===2?'水岸足迹':'陈村')+' · '+photoName+' '+day+'.jpg';
+  $('shot').alt=photoName+(printStyle===2?' · 足迹明信片':' · 取景照片')
+ },'image/jpeg',.955)
 }
+setting('print',['原图','地点','足迹卡'],j=>{
+ printStyle=j;
+ Array.from($('print').children).forEach((el,i)=>{el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',String(i===j))});
+ formatPhoto()
+});
+$('print').children[1].click();
 function snapshot(){
  if(!ready||isLanding)return;
  clearKeys();sourcePhoto=document.createElement('canvas');
@@ -1910,7 +2073,7 @@ function snapshot(){
  }catch{toast('请降低画质后再试。')}
  finally{resized()}
 }
-$('print').onchange=formatPhoto;
+
 $('picture').onclick=snapshot;
 window.addEventListener('keydown',e=>{
  if(!ready||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -1965,7 +2128,7 @@ async function district(){
   const a=Uint8Array.from(atob(window.PACKED.bin),c=>c.charCodeAt(0));
   return new Blob([a]).stream()
  }
- const parts=window.PARTS||[['district.bin',window.BIN_LENGTH||2415969]];
+ const parts=window.PARTS||[['district.bin',window.BIN_LENGTH||2420112]];
  const loaded=parts.map(()=>0),total=parts.reduce((a,p)=>a+p[1],0);
  let last=0;
  function tick(){
