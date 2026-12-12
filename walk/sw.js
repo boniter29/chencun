@@ -1,5 +1,5 @@
 // Stay inside this tour. Store one verified release. Videos are requested only on demand.
-const build={"id": "2b2dfedb9173", "assets": ["sky.jpg?v=74ddca1c", "grove.webp?v=8cbaaafd", "turf.webp?v=e9a23816", "front.jpg?v=10e27d2f", "mesh/0-85418b6329.bin", "mesh/1-46b441b6cc.bin", "mesh/2-4606094489.bin", "mesh/3-61420962a6.bin", "mesh/4-120968ea18.bin"], "sizes": [129319, 191422, 379110, 337298, 484022, 484022, 484022, 484022, 484024]};
+const build={"id": "cb48dc04cffe", "assets": ["sky.jpg?v=74ddca1c", "grove.webp?v=8cbaaafd", "turf.webp?v=e9a23816", "front.jpg?v=10e27d2f", "mesh/0-85418b6329.bin", "mesh/1-46b441b6cc.bin", "mesh/2-4606094489.bin", "mesh/3-61420962a6.bin", "mesh/4-120968ea18.bin"], "sizes": [129319, 191422, 379110, 337298, 484022, 484022, 484022, 484022, 484024]};
 const group='chencun-walk-shell-';
 const base=new URL('./',self.location.href);
 const home=new URL('./',base).href;

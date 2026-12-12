@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta content="2b2dfedb9173" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="cb48dc04cffe" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -315,9 +315,38 @@ video{width:100%}
 @media(max-width:359px){#measureBtns button{font-size:12px}#atlas.measuring #dest b{font-size:14px}}
 @media(max-width:370px){#details{padding:7px 13px 13px}#memo{font-size:12px;line-height:1.46;margin:6px 0 8px}}
 @media(max-width:499px) and (max-height:500px){#memo{display:none}#routes{margin-top:6px}}
+
+#film video,#panFrame{aspect-ratio:16/9;width:100%;margin:auto;max-width:calc(97.77dvh);max-height:55dvh;border-radius:10px;background:#1c3936}
+#panFrame{overflow:hidden;position:relative;touch-action:none;cursor:zoom-in}
+#sheet{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none;user-select:none;transform-origin:50% 50%}
+#viewBar{display:flex;align-items:center;gap:14px;justify-content:flex-start;margin-top:16px}
+#study{margin-left:auto;font-weight:550;font-size:13px;color:#275749}
+#outLens{font-size:12px;color:#64736c;font-variant-numeric:tabular-nums}
+#filmMsg:empty{display:none}
+#panFrame:after{content:'点击放大';position:absolute;right:10px;bottom:9px;border-radius:12px;background:#102a24ae;font-size:11px;line-height:1;padding:6px 9px;color:#fff;pointer-events:none}
+#panFrame[style*='grab']:after{content:'拖动查看 · 点击还原'}
+@media(max-width:560px){#viewBar{gap:7px}#outLens{font-size:10px}#study{font-size:12px}#viewBar .select button{padding:7px 11px}}
+@media(max-width:377px){#viewBar{flex-wrap:wrap;gap:5px}#viewBar .select button{padding:7px 9px}#outLens{font-size:10px}#study{font-size:11px}#film .inside{padding:22px 12px}}
+@media(max-height:520px) and (min-width:500px){#film .inside{padding:12px 19px}#film .inside>small{display:none}#film h2{font-size:17px;margin:2px 0 7px}#viewBar{margin-top:8px}#film .close{right:12px;top:9px}#film .select button{font-size:12px;padding:6px 12px}}
+
+@media(max-width:455px) and (max-height:575px){
+ #bottom{width:162px;flex-wrap:wrap-reverse}
+ #bottom #cinema{position:absolute;bottom:48px;right:0}
+ #sprint{bottom:calc(var(--bot) + 99px)}
+ #rise{bottom:calc(var(--bot) + 55px)}
+ #follow,#badge{top:calc(var(--top) + 61px);right:var(--w);left:auto;transform:none}
+}
+@media(max-width:361px){
+ #joystick{left:13px;width:91px}
+ #bottom{right:12px;width:162px}
+ #place strong{font-size:15px;letter-spacing:0}
+ #follow:not([hidden]),#badge{top:calc(var(--top) + 138px)}
+ #locator{left:15px}
+ #mini{width:67px}
+}
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];window.PARTS=[["mesh/0-85418b6329.bin", 484022], ["mesh/1-46b441b6cc.bin", 484022], ["mesh/2-4606094489.bin", 484022], ["mesh/3-61420962a6.bin", 484022], ["mesh/4-120968ea18.bin", 484024]];window.BIN_LENGTH=2420112;window.RES={"district.bin": "district.bin?v=adfbc100", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "1": "c060d684", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "17df7dd9", "6": "1414df0c", "7": "2daa1ef1", "8": "5ad61cde", "9": "7a3c3531"};</script>
+<script>window.MOVIES=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];window.PLATES={"0": [19.5, "11ac306a"], "1": [22, "476e8f78"], "2": [21, "387220bf"], "3": [19, "513c4e3e"], "4": [25, "5021b542"], "5": [22, "9320de1a"], "6": [22.5, "0b5dee8f"], "7": [18.5, "0f55faea"], "8": [22, "00496e18"], "9": [21, "d03e62f1"]};window.PARTS=[["mesh/0-85418b6329.bin", 484022], ["mesh/1-46b441b6cc.bin", 484022], ["mesh/2-4606094489.bin", 484022], ["mesh/3-61420962a6.bin", 484022], ["mesh/4-120968ea18.bin", 484024]];window.BIN_LENGTH=2420112;window.RES={"district.bin": "district.bin?v=adfbc100", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};window.V_FILM={"0": "91392a99", "1": "c060d684", "2": "ed0e8fc7", "3": "d980a990", "4": "cc5310e0", "5": "5dd39f37", "6": "1414df0c", "7": "2daa1ef1", "8": "5ad61cde", "9": "7a3c3531"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -379,7 +408,7 @@ video{width:100%}
 <div class="option"><b>移动</b><button id="bobbing" class="switch">开启步行起伏</button></div>
 <div class="option"><b>视高</b><div class="slide"><input id="eyeH" type="range" min="1.2" max="2.0" value="1.66" step=".01" aria-label="站立视高"><span>1.66 米</span></div></div>
 <h3>操作</h3>
-<p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。点地图左上角的「全程漫步」可连续走访十站。手动移动会停止引路。</p>
+<p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。点地图左上角的「全程漫步」可连续走访十站。「量距」显示两点在模型中的水平直线距离。手动移动会停止引路。</p>
 <p>手机左手用摇杆，右手拖动看四周，双指缩放。切到飞行可用上下箭头升降。</p>
 <p>拍建筑时，配景选「留空」可隐藏人物和汽车，开启「垂直校正」可让建筑竖线保持平行。大角度俯仰会逐渐恢复自然透视。</p>
 <p class="keys">W A S D 移动 · Shift 跑步 · 方向键环视 · 滚轮缩放<br>M 地图 · F 步行 / 飞行 · E / Q 升降 · T 光线<br>P 拍照 · H 隐藏界面 · Esc 退出当前操作</p>
@@ -392,7 +421,9 @@ video{width:100%}
 <button class="close" data-close data-i="x" title="关闭设置"></button>
 </dialog>
 <dialog id="photo"><div class="inside"><small>CHENCUN　 /　 PHOTO</small><h2>取景留念</h2><img id="shot" alt="当前角度的水岸场景"><div class="manualActions"><div id="print" class="select" aria-label="照片样式"></div><a download id="savePhoto" class="primary"><i data-i="download"></i>保存照片</a></div></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
-<dialog id="film"><div class="inside"><small>CHENCUN　 /　 CINEMA</small><h2></h2><video controls playsinline preload="none"></video><p id="filmMsg"></p></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
+<dialog id="film"><div class="inside"><small>CHENCUN　 /　 CINEMA</small><h2></h2><video controls playsinline preload="none"></video><div id="panFrame" hidden><img id="sheet" draggable="false" alt="此处的平视建筑渲染"></div>
+<div id="viewBar"><div class="select"><button class="active" id="motion" aria-pressed="true">运镜</button><button id="atEye" aria-pressed="false">人视图</button></div><span id="outLens"></span><a id="study" target="_blank" rel="noopener noreferrer">参考资料 ↗</a></div>
+<p id="filmMsg" role="status"></p></div><button class="close" data-close data-i="x" title="返回场景"></button></dialog>
 <script>
 'use strict';
 const V=(x,y,z)=>[x,y,z],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{let m=Math.sqrt(dot(a,a));return a.map(v=>v/m)},rad=Math.PI/180,clamp=(t,a,b)=>Math.max(a,Math.min(b,t)),sat=x=>clamp(x,0,1),lerp=(a,b,k)=>a+(b-a)*k;
@@ -1968,15 +1999,74 @@ for(let dialog of document.querySelectorAll('dialog')){
   ++photoRequest;
   sourcePhoto=null;if(photoLink)URL.revokeObjectURL(photoLink);photoLink=null;
   $('shot').removeAttribute('src');$('savePhoto').removeAttribute('href')
- }if(dialog.id==='film'){let v=dialog.querySelector('video');v.pause();if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load();audio.setQuiet(false)}}
+ }if(dialog.id==='film'){clearPlate();let v=dialog.querySelector('video');v.pause();if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load();audio.setQuiet(false)}}
 }
+const plate=$('sheet'),viewBox=$('panFrame'),motionVideo=$('film').querySelector('video');
+let viewIndex=-1,zoomPlate=1,offsetX=0,offsetY=0,slideDist=0,grip=new Map();
+function paintPlate(){
+ const a=viewBox.clientWidth*(zoomPlate-1)*.5,b=viewBox.clientHeight*(zoomPlate-1)*.5;
+ offsetX=clamp(offsetX,-a,a);offsetY=clamp(offsetY,-b,b);
+ plate.style.transform='translate('+offsetX+'px,'+offsetY+'px) scale('+zoomPlate+')';
+ viewBox.style.cursor=zoomPlate>1?'grab':'zoom-in'
+}
+function clearPlate(){
+ grip.clear();viewIndex=-1;offsetX=offsetY=0;zoomPlate=1;plate.removeAttribute('src');plate.style.opacity=0;
+ viewBox.hidden=true;motionVideo.hidden=false;$('outLens').textContent='';
+}
+function plateZoom(value,x,y){
+ let r=viewBox.getBoundingClientRect(),z=clamp(value,1,6),s=z/zoomPlate;
+ offsetX=offsetX*s+(1-s)*(x-r.x-r.width*.5);offsetY=offsetY*s+(1-s)*(y-r.y-r.height*.5);
+ zoomPlate=z;paintPlate()
+}
+function pinchDist(){if(grip.size!==2)return 0;let [[x,y],[u,v]]=[...grip.values()];return Math.hypot(x-u,y-v)}
+viewBox.onpointerdown=e=>{
+ viewBox.setPointerCapture(e.pointerId);grip.set(e.pointerId,[e.clientX,e.clientY]);slideDist=grip.size===1?0:99
+};
+viewBox.onpointermove=e=>{
+ if(!grip.has(e.pointerId))return;
+ const x=e.clientX,y=e.clientY,[u,v]=grip.get(e.pointerId),d=pinchDist();
+ grip.set(e.pointerId,[x,y]);
+ slideDist+=Math.hypot(x-u,y-v);
+ if(d>4){let [[a,b],[c,k]]=[...grip.values()];plateZoom(zoomPlate*pinchDist()/d,(a+c)*.5,(b+k)*.5)}
+ else if(grip.size===1&&zoomPlate>1){offsetX+=x-u;offsetY+=y-v;paintPlate()}
+};
+viewBox.onpointerup=e=>{
+ if(grip.delete(e.pointerId)&&slideDist<8&&!grip.size)plateZoom(zoomPlate>1?1:clamp(1920/viewBox.clientWidth,2,4),e.clientX,e.clientY)
+};
+viewBox.onpointercancel=viewBox.onlostpointercapture=e=>grip.delete(e.pointerId);
+viewBox.addEventListener('wheel',e=>{e.preventDefault();plateZoom(zoomPlate*Math.exp(-e.deltaY*.003),e.clientX,e.clientY)},{passive:false});
+window.addEventListener('resize',()=>{if(!viewBox.hidden)paintPlate()});
+function showStill(yes,initial=false){
+ const i=viewIndex,meta=window.PLATES?.[i];
+ if(yes&&!meta)return;
+ viewBox.hidden=!yes;motionVideo.hidden=yes;
+ for(let b of [$('motion'),$('atEye')]){
+  let active=b===$('atEye')?yes:!yes;
+  b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))
+ }
+ $('outLens').textContent=yes?'1.66 m · '+meta[0]+' mm':'';
+ $('filmMsg').textContent='';
+ if(!yes){if(!initial)motionVideo.play().catch(()=>{});return}
+ motionVideo.pause();grip.clear();zoomPlate=1;offsetX=offsetY=0;paintPlate();
+ if(plate.complete&&plate.naturalWidth&&plate.hasAttribute('src'))return;
+ $('filmMsg').textContent='正在载入人视图…';
+ plate.onload=()=>{if(i===viewIndex){plate.style.opacity=1;if(!viewBox.hidden)$('filmMsg').textContent=''}};
+ plate.onerror=()=>{if(i===viewIndex&&!viewBox.hidden&&plate.hasAttribute('src'))$('filmMsg').textContent='图片加载失败，点「人视图」重试。'};
+ const local=$('local-view-'+i);
+ plate.src=local?'data:image/jpeg;base64,'+local.textContent:'views/'+pad(i)+'.jpg?v='+meta[1]
+}
+$('motion').onclick=()=>showStill(false);$('atEye').onclick=()=>showStill(true);
 function playFilm(j){
  if(!MOVIES.includes(j))return;
  let dlg=$('film'),v=dlg.querySelector('video');
  dlg.querySelector('h2').textContent=POI[j]?.name||'水岸之间';
+ clearPlate();viewIndex=j;
+ const ref=refs[[0,0,3,8,8,5,8,8,6,7][j]];
+ $('study').href=ref[1];$('study').title=ref[0];$('study').setAttribute('aria-label','打开参考资料 · '+ref[0]);
+ $('atEye').hidden=!window.PLATES?.[j];showStill(false,true);
  clearKeys();audio.setQuiet(true);dlg.showModal();$('filmMsg').textContent='';v.loop=true;v.muted=!audio.value;
- v.onplaying=()=>$('filmMsg').textContent='';
- v.onerror=()=>{if(v.getAttribute('src'))$('filmMsg').textContent='短片未载入，请检查网络后重试。'};
+ v.onplaying=()=>{if(viewBox.hidden)$('filmMsg').textContent='';else v.pause()};
+ v.onerror=()=>{if(viewBox.hidden&&v.getAttribute('src'))$('filmMsg').textContent='短片未载入，请检查网络后重试。'};
  let local=$('local-film-'+j);
  if(local){
   const bytes=Uint8Array.from(atob(local.textContent),c=>c.charCodeAt(0));
