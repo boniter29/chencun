@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta content="895fcc51b8ca" name="shore-version"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#112627"><title>水岸之间 · 陈村自由探索</title>
 <meta name="description" content="从万科缤纷四季南区走到 NCC 新岸公园。沿街步行、登桥、环湖、航拍，在顺德陈村的三维场景里自主探索。">
 <meta property="og:title" content="水岸之间 · 陈村自由探索"><meta property="og:image" content="https://boniter29.github.io/chencun/walk/front.jpg">
@@ -261,7 +261,7 @@ video{width:100%}
 }
 </style>
 </head><body class="landing">
-<script>window.MOVIES=[];window.RES={"district.bin": "district.bin?v=701fdbf3", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};</script>
+<script>window.MOVIES=[];window.BIN_LENGTH=2411655;window.RES={"district.bin": "district.bin?v=701fdbf3", "sky.jpg": "sky.jpg?v=74ddca1c", "grove.webp": "grove.webp?v=8cbaaafd", "turf.webp": "turf.webp?v=e9a23816", "front.jpg": "front.jpg?v=10e27d2f"};</script>
 <main id="world">
 <canvas id="scene" aria-label="陈村三维场景，拖动转向，点击地面行走" tabindex="0"></canvas>
 <div id="poster"></div><div class="veil"></div><div id="shade"></div>
@@ -324,6 +324,7 @@ video{width:100%}
 <p>拖动画面环视，点地面自动前往。打开地图，可选地标、点自选位置，或沿路线自动步行。手动移动会停止引路。</p>
 <p>手机左手用摇杆，右手拖动看四周，双指缩放。切到飞行可用上下箭头升降。</p>
 <p class="keys">W A S D 移动 · Shift 跑步 · 方向键环视 · 滚轮缩放<br>M 地图 · F 步行 / 飞行 · E / Q 升降 · T 光线<br>P 拍照 · H 隐藏界面 · Esc 退出当前操作</p>
+<p id="offlineHint" hidden></p>
 <h3>关于重建</h3>
 <p>以缤纷二路桥为原点，游戏内 1 单位代表 1 米。桥长约 68 米，三跨分别约 20、22、20 米。夕阳虹桥主跨按 21 米设置。地图上方朝陈村公园，与正北有夹角。</p>
 <p>依据公开地图、通车资料、景观设计说明和不同时期的航拍重建。岸线、坡度、楼层、门面和植被含推演，光线为美术设定，人物为虚构。限室外探索，不作实地导航或测量依据。</p>
@@ -820,6 +821,23 @@ function createRenderer(canvas,data,skyImg,treeImg){
      c.y=((y+d-74)%247+247)%247+74;c.x=x-(c.y-y)*.208;
      c.cs=-c.side*.979;c.sn=-c.side*.204;
     }
+    // Walk beside the viewer on the pavement, easing sideways before passing.
+    const dx=c.x-eye[0],dy=c.y-eye[1],gap=c.road===1?Math.abs(dx):Math.abs(dy);
+    if(gap<4.1&&Math.abs(c.z+1.6-eye[2])<1.18){
+     const bridge=c.road===1;
+     const base=bridge?curve(c.x):65-.208*c.y;
+     const side=bridge?Math.sign(c.y-base):Math.sign(c.x-base);
+     const lane=side*((bridge?c.y:c.x)-base),viewer=side*((bridge?eye[1]:eye[0])-base);
+     const lo=bridge?12.93:6.09,hi=bridge?14.86:8.45;
+     if(!c.pass&&Math.abs(viewer-lane)<1.12){
+       c.pass=viewer<lo+.94?1:viewer>hi-.94?-1:lane>viewer?1:-1
+     }
+     if(c.pass){
+      const drift=clamp(c.pass*1.12+viewer-lane,lo-lane,hi-lane);
+      let delta=c.pass*Math.max(0,c.pass*drift)*smooth((4.1-gap)/3.62)*side;
+      if(bridge)c.y+=delta;else c.x+=delta;
+     }
+    }else c.pass=0
    }
    for(let c of moving){
    const [x0,y0,z0,theta]=c.base;
@@ -857,7 +875,7 @@ function createRenderer(canvas,data,skyImg,treeImg){
       if(m<-r||Math.abs(X*R[0]+Y*R[1])>lens[0]*m+r*fx||Math.abs(X*U[0]+Y*U[1]+Z*U[2])>lens[1]*m+r*fy)continue;
     }
     let d=Math.sqrt(X*X+Y*Y+Z*Z);
-    if((kind===4&&d<1.14)||(kind===5&&d<2.18&&item.car))continue;
+    if((kind===4&&d<(item.road?.62:1.04))||(kind===5&&d<2.18&&item.car))continue;
     let dist=(kind===2?Math.max(0,d-r*.7):d)/lodScale;
     if(kind===0)dist=Math.max(0,d-r)/Math.max(lodScale,.775);
     if(wide&&kind===2)dist=460;
@@ -925,7 +943,7 @@ const POI=[
  ['花船驿站','临湖外廊',34.42,-116.15,152,3,7,'锈色折檐下是贴近水面的外廊。沿建筑北端的台阶，可以走上观景平台。'],
  ['花船露台','屋顶观景层',38.35,-129.75,-89,-3,8,'从观景层向西眺望。切换斜阳，观察桥、树冠和水面在不同光线下的层次。'],
  ['新岸街区','湖畔店铺',109,-134,-17,5,9,'沿着湖东侧绿道走到街角，露天座椅和遮阳伞把店铺的活动延伸到草地边缘。']
-].map(([name,detail,x,y,yaw,pitch,cut,note],id)=>({name,detail,x,y,yaw:yaw*rad,pitch:pitch*rad,cut,note,id}));
+].map(([name,detail,x,y,yaw,pitch,cut,note],id)=>({name,detail,x,y,yaw:yaw*rad,pitch:pitch*rad,cut,note,id,z:id===3?1.14:undefined}));
 const GW=2120,GH=2400,X0=-135,Y0=-235,MINX=-134,MAXX=394,MINY=-234,MAXY=364;
 const indexAt=(x,y)=>Math.round((y-Y0)*4)*GW+Math.round((x-X0)*4);
 const inside=(x,y)=>x>MINX&&x<MAXX&&y>MINY&&y<MAXY;
@@ -1178,12 +1196,13 @@ function makeAtlas(data,grid){
   chosen=id;let item=POI[chosen]||custom;
   if(!item)return;let start=src();
   path=null;
-  if(start&&!flying&&distance(start,item)>.8)path=grid.route(start,item);
+  const differentFloor=start&&Math.abs(start.z-(item.z??grid.at(item.x,item.y)))>.6;
+  if(start&&!flying&&(differentFloor||distance(start,item)>.8))path=grid.route(start,item);
   let inf='';
   if(isLanding)inf='出发点';
   else if(flying)inf='飞行模式';
   else if(path)inf='步行约 '+Math.round(lengthOf(path))+' 米';
-  else if(distance(start,item)<1)inf='当前所在位置';
+  else if(!differentFloor&&distance(start,item)<1)inf='当前所在位置';
   else inf='此处暂未找到步行路线';
   $('pathBtn').hidden=isLanding;$('pathBtn').disabled=!path;
   $('goBtn').querySelector('span').textContent=isLanding?'从这里出发':'直接前往';
@@ -1426,11 +1445,12 @@ function showIntro(){
  isLanding=true;document.body.classList.add('landing');cam.light=2;gameClock=0;startLabel()
 }
 function startLabel(){$('begin').querySelector('span').textContent=saved?'继续探索':'开始探索'}
+let settleAt=null;
 function angle(a,b){return Math.atan2(Math.sin(b-a),Math.cos(b-a))}
 function fov(){return innerWidth<innerHeight?80:62}
 function arrive(p,instant=false){
  if(!ready||!p)return;
- let q=grid.safe(p.x,p.y,p.id===3?1.14:(p.z||10));
+ let q=grid.safe(p.x,p.y,p.z||10);
  if(!q){toast('请在地图上重选可到达的位置');return}
  clearKeys();cancelRoute();$('shade').classList.add('dark');
  let first=isLanding;
@@ -1450,12 +1470,12 @@ function showGuide(){
  clearTimeout(tipTimer);el.style.opacity=1;tipTimer=setTimeout(()=>el.style.opacity=0,6200)
 }
 function followPath(points,target){
- clearKeys();follow={points,target,i:1,length:lengthOf(points),left:lengthOf(points),rate:0};
+ clearKeys();settleAt=null;follow={points,target,i:1,length:lengthOf(points),left:lengthOf(points),rate:0};
  $('follow').hidden=false;$('target').textContent=target.name;$('speed').textContent=['步行','快走','跑步'][autoRate];$('badge').hidden=true;$('guideTip').style.opacity=0;freeLook=0;
  updateHUD()
 }
 function cancelRoute(){
- follow=null;$('follow').hidden=true;$('routeflag').hidden=true;
+ settleAt=null;follow=null;$('follow').hidden=true;$('routeflag').hidden=true;
 }
 function approach(dt){
  let track=follow;if(!track)return 0;
@@ -1463,7 +1483,8 @@ function approach(dt){
  let wp=points[track.i],a=Math.atan2(wp.x-player.x,wp.y-player.y);
  let error=angle(cam.yaw,a);
  if(gameClock>freeLook){
-  cam.yaw+=error*(1-Math.exp(-dt*4.4));cam.pitch+=(-.047-cam.pitch)*(1-Math.exp(-dt*2.8))
+  cam.yaw+=error*(1-Math.exp(-dt*4.4));const slope=Math.atan2(wp.z-player.z,Math.max(1.5,distance(player,wp)));
+  cam.pitch+=(-.047+clamp(slope,-.26,.26)*.7-cam.pitch)*(1-Math.exp(-dt*2.8))
  }
  let targetSpeed=[1.55,2.95,5.1][autoRate];
  track.rate=lerp(track.rate,targetSpeed,1-Math.exp(-3.1*dt));
@@ -1481,7 +1502,9 @@ function approach(dt){
  $('remain').textContent='余下 '+Math.max(1,Math.round(track.left))+' 米';
  if(track.i>=points.length||track.left<.02){
   cancelRoute();
-  if(target.id<10){cam.yaw=target.yaw;cam.pitch=target.pitch}
+  if(target.id<10&&freeLook<gameClock){
+   settleAt={yaw:cam.yaw,pitch:cam.pitch,delta:angle(cam.yaw,target.yaw),rise:target.pitch-cam.pitch,t:0}
+  }
   toast('已抵达 · '+target.name)
  }else{
   let f=$('routeflag');f.hidden=false;
@@ -1519,6 +1542,16 @@ function advance(dt){
  let forward=pressed('KeyW','KeyS')-stickY,side=pressed('KeyD','KeyA')+stickX,up=pressed('KeyE','KeyQ')+lift;
  let power=Math.hypot(forward,side);
  if(power>.09&&follow)cancelRoute();
+ if(settleAt){
+  if(power>.09||flying||freeLook>gameClock)settleAt=null;
+  else{
+   const a=settleAt;
+   a.t=Math.min(1,a.t+dt/(.39+Math.abs(a.delta)*.275));
+   let t=a.t*a.t*(3-2*a.t);
+   cam.yaw=a.yaw+t*a.delta;cam.pitch=a.pitch+t*a.rise;
+   if(a.t===1)settleAt=null
+  }
+ }
  let travel=0,fast=sprint||keys.has('ShiftLeft')||keys.has('ShiftRight');
  if(follow)travel=approach(dt);
  else if(power>.09||flying&&up!==0){
@@ -1564,7 +1597,7 @@ function frame(t){
   if(t-hudAt>119){updateHUD();hudAt=t}
   if(t-saveDue>3800){save();saveDue=t}
  }
- const moving=follow||held.size||keys.size||Math.abs(stickX)+Math.abs(stickY)+Math.abs(lift)>.02;
+ const moving=follow||settleAt||held.size||keys.size||Math.abs(stickX)+Math.abs(stickY)+Math.abs(lift)>.02;
  let cap=isLanding?32:moving?14:40;
  if(t-drawAt>=cap||!drawAt){
   let start=performance.now();metrics.draw=ren.render(cam,gameClock);metrics.ms=performance.now()-start;
@@ -1759,7 +1792,29 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){save();cle
 window.addEventListener('pagehide',save);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();save();$('failmsg').textContent='图形内存已释放，请重新载入。';$('status').hidden=$('actions').hidden=true;$('failed').hidden=false;document.body.classList.add('landing');ready=false});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
-function loadImage(p){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('场景贴图加载失败'));im.src=window.PACKED?.[p]||window.RES?.[p]||p})}
+async function loadImage(p){
+ const url=window.PACKED?.[p]||window.RES?.[p]||p;
+ for(let i=0;i<(window.PACKED?1:3);i++){
+  try{
+   return await new Promise((resolve,reject)=>{
+    let im=new Image(),tt=setTimeout(()=>{reject();im.removeAttribute('src')},i?42000:19000);
+    im.onload=()=>{clearTimeout(tt);resolve(im)};
+    im.onerror=()=>{clearTimeout(tt);reject()};
+    im.src=url
+   })
+  }catch{if(!window.PACKED)await new Promise(r=>setTimeout(r,680*(i+1)))}
+ }
+ throw Error('贴图加载失败，请检查网络后重试。')
+}
+function enableOffline(){
+ if(!window.RES||!navigator.serviceWorker||navigator.connection?.saveData)return;
+ navigator.serviceWorker.register('sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(info=>{
+  const registered=info.active;if(!registered)return;
+  const line=$('offlineHint');
+  if(!line)return;
+  line.hidden=false;line.textContent='已缓存三维场景，下次离线也能进入。短片播放和查阅资料需要联网。'
+ }).catch(()=>{})
+}
 function meter(s,v){$('statusText').textContent=s;$('loadBar').style.width=v+'%'}
 async function district(){
  if(window.PACKED){
@@ -1771,11 +1826,14 @@ async function district(){
   try{
    let abort=new AbortController(),timer=setTimeout(()=>abort.abort(),attempt?60000:38000);
    res=await fetch(window.RES?.['district.bin']||'district.bin',{signal:abort.signal});
-   if(!res.ok)throw Error('场景文件暂不可用');
+   if(!res.ok){clearTimeout(timer);throw Error('场景文件暂不可用')}
    let r=res.body.getReader(),sz=Number(res.headers.get('content-length'))||2411655,n=0,buf=[];
    for(;;){let {done,value}=await r.read();if(done)break;buf.push(value);n+=value.length;meter('载入街区　'+Math.min(99,Math.floor(n/sz*100))+'%',6+Math.min(72,n/sz*72))}
-   clearTimeout(timer);return new Blob(buf).stream()
-  }catch(e){if(attempt===2)throw Error('网络连接不稳定，未能载入街区。');meter('正在重连…',4)}
+   clearTimeout(timer);
+   let payload=new Blob(buf);
+   if(window.BIN_LENGTH&&payload.size!==window.BIN_LENGTH)throw Error('模型数据不完整');
+   return payload.stream()
+  }catch(e){if(attempt===2)throw Error('网络连接不稳定，未能载入街区。');meter('正在重连…',4);await new Promise(r=>setTimeout(r,780*(attempt+1)))}
  }
 }
 async function boot(){
@@ -1793,7 +1851,8 @@ async function boot(){
  ready=true;metrics.draw=ren.render(cam,0);requestAnimationFrame(frame);
  setTimeout(()=>{
   document.body.classList.add('rendered');$('actions').hidden=false;$('status').hidden=true;
-  if(location.hash==='#walk')arrive(saved||POI[0],true)
+  if(location.hash==='#walk')arrive(saved||POI[0],true);
+  setTimeout(enableOffline,1650)
  },50)
 }
 boot().catch(e=>{
